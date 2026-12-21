@@ -75,9 +75,37 @@ class Video:
         self.t += len(pcm) / audio.SR
         return st, self.t
 
+    # melody contours (scale steps) for sung lines; each word gets one note
+    CONTOURS = [[0, 0, 2, 2, 3, 3, 2], [4, 4, 3, 3, 2, 2, 0], [0, 2, 4, 4, 3, 2, 0], [2, 3, 4, 3, 2, 1, 0],
+                [0, 0, 4, 4, 5, 5, 4], [3, 3, 2, 2, 1, 1, 0]]
+    STEP_HZ = [-20, -5, 10, 25, 40, 55]
+
     def sing(self, text, **kw):
-        """A chant line: starts on a bar, a little higher and brighter."""
-        return self.say(text, beats=4, pitch="+15Hz", rate="+5%", **kw)
+        """A sung line starting on a bar. With melodic singing on, each word is voiced separately
+        at the pitch of its note and placed on the half-beat grid, so the line follows a tune."""
+        if not getattr(self, "melodic", False):
+            return self.say(text, beats=4, pitch="+15Hz", rate="+5%", **kw)
+        import re as _re
+        words = [w for w in _re.findall(r"[A-Za-z']+[!?,.]?", text)]
+        if not words:
+            return self.say(text, beats=4, **kw)
+        self.align(4)
+        st = self.t
+        if not hasattr(self, "_line_no"):
+            self._line_no = 0
+        contour = self.CONTOURS[(self.seed + self._line_no // 2) % len(self.CONTOURS)]
+        self._line_no += 1
+        half = self.beat / 2
+        for i, w in enumerate(words):
+            step = contour[min(i * len(contour) // max(1, len(words)), len(contour) - 1)]
+            pcm = audio.tts(w.strip(",.!?"), pitch=f"{self.STEP_HZ[step]:+d}Hz", rate="-10%")
+            self.align(0.5)
+            self.voices.append((self.t, pcm))
+            slots = max(1, math.ceil(len(pcm) / audio.SR / half - 0.15))
+            if w[-1] in ",.!?" and i < len(words) - 1:
+                slots += 1
+            self.t += slots * half
+        return st, self.t
 
     def wait(self, beats):
         self.t += beats * self.beat
