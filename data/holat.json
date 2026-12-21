@@ -2,7 +2,24 @@
  "offset": 22213026,
  "episode": 1,
  "short_n": 2,
- "auto_short": "2026-12-21",
- "auto_long": "2026-12-21",
- "queue": []
+ "queue": [],
+ "slots": {
+  "2026-12-21": [
+   "07-short",
+   "09-long",
+   "11-short",
+   "15-short",
+   "17-long",
+   "19-short"
+  ]
+ },
+ "history": {
+  "topics": [
+   "counting",
+   "colors",
+   "adding"
+  ],
+  "places": [],
+  "titles": []
+ }
 }

@@ -10,7 +10,8 @@ from functools import lru_cache
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-from . import audio
+from . import audio, fonlar
+from .mascot import tobi
 from .sprites import sprite
 
 FONT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "shrift", "Fredoka.ttf")
@@ -54,6 +55,11 @@ class Video:
         self.rng = random.Random(seed)
         self.portrait = H > W
         self.theme = 0
+        self.place = "meadow"
+        self.waves = []  # (start, end) when Tobi waves
+        self.mood = None  # (start, end, mood) overrides
+        self.moods = []
+        self._env = None
 
     # ---------------------------------------------------------- timeline
     def align(self, beats=1):
@@ -79,9 +85,66 @@ class Video:
     def fx(self, name, at=None):
         self.effects.append((self.t if at is None else at, name))
 
-    def add_scene(self, start, draw):
-        self.scenes.append((start, self.t, draw, self.theme))
-        self.theme = (self.theme + 1) % len(THEMES)
+    def add_scene(self, start, draw, tobi="corner"):
+        """tobi: corner | big | left | none"""
+        self.scenes.append((start, self.t, draw, self.place, tobi))
+
+    def wave(self, start, end):
+        self.waves.append((start, end))
+
+    def set_mood(self, start, end, mood):
+        self.moods.append((start, end, mood))
+
+    # ---------------------------------------------------------- Tobi
+    def _envelope(self):
+        if self._env is None:
+            n = int(self.duration * 100) + 2
+            env = np.zeros(n, np.float32)
+            hop = audio.SR // 100
+            for st, pcm in self.voices:
+                k = len(pcm) // hop
+                if k == 0:
+                    continue
+                rms = np.sqrt((pcm[: k * hop].reshape(k, hop) ** 2).mean(axis=1))
+                i = int(st * 100)
+                j = min(n, i + k)
+                env[i:j] = np.maximum(env[i:j], rms[: j - i])
+            self._env = env
+        return self._env
+
+    def draw_tobi(self, img, t, mode):
+        if mode == "none":
+            return
+        env = self._envelope()
+        i = int(t * 100)
+        a = env[i] if 0 <= i < len(env) else 0
+        mouth = 2 if a > 0.09 else (1 if a > 0.03 else 0)
+        blink = (t % 3.7) < 0.14
+        arm = "down"
+        for st, en in self.waves:
+            if st <= t < en:
+                arm = "wave"
+        mood = "happy"
+        for st, en, m in self.moods:
+            if st <= t < en:
+                mood = m
+                if m in ("happy", "surprised") and arm == "down":
+                    arm = "up" if m == "happy" else "down"
+        phase = int(t / self.beat * 2) % 4
+        hop = abs(math.sin(math.pi * t / self.beat)) if a > 0.03 else 0
+        W, H = self.W, self.H
+        if mode == "big":
+            h = int(H * (0.42 if self.portrait else 0.72)) // 4 * 4
+            cx, bottom = (W * 0.5, H * 0.97) if self.portrait else (W * 0.5, H * 0.99)
+        elif mode == "left":
+            h = int(H * (0.4 if self.portrait else 0.75)) // 4 * 4
+            cx, bottom = (W * 0.5, H * 0.97) if self.portrait else (W * 0.24, H * 0.99)
+        else:
+            h = int(H * (0.17 if self.portrait else 0.5)) // 4 * 4
+            cx, bottom = (W * 0.15, H * 0.99) if self.portrait else (W * 0.105, H * 0.99)
+        sp = tobi(h, mouth, blink, arm, mood, phase)
+        bottom -= hop * h * 0.03
+        img.paste(sp, (int(cx - sp.width / 2), int(bottom - sp.height)), sp)
 
     # ---------------------------------------------------------- drawing helpers
     def bounce(self, t, amount=1.0, phase=0.0):
@@ -98,7 +161,7 @@ class Video:
         box = d.textbbox((0, 0), s, font=f, stroke_width=sw)
         w, h = box[2] - box[0], box[3] - box[1]
         # shrink to fit the width
-        maxw = self.W * 0.92
+        maxw = 2 * min(cx, self.W - cx) * 0.96
         if w > maxw:
             return self.text(img, s, cx, cy, size * maxw / w / scale * scale, fill, stroke, None, 1.0)
         d.text((cx - w / 2 - box[0], cy - h / 2 - box[1]), s, font=f, fill=fill, stroke_width=sw, stroke_fill=stroke)
@@ -141,10 +204,22 @@ class Video:
     def region(self, name):
         W, H = self.W, self.H
         if self.portrait:
-            r = {"title": (0.11, 0.20), "main": (0.24, 0.74), "cap": (0.78, 0.90)}[name]
+            r = {"title": (0.11, 0.20), "main": (0.23, 0.74), "cap": (0.77, 0.87)}[name]
+            x0 = 0.3 if name == "cap" else 0.05
         else:
             r = {"title": (0.06, 0.18), "main": (0.21, 0.79), "cap": (0.82, 0.94)}[name]
-        return (W * 0.05, H * r[0], W * 0.95, H * r[1])
+            x0 = 0.21
+        return (W * x0, H * r[0], W * 0.95, H * r[1])
+
+    @property
+    def cx(self):
+        """Centre x of the lesson area (right of Tobi in landscape)."""
+        x0, _, x1, _ = self.region("main")
+        return (x0 + x1) / 2
+
+    def row_x(self, i, n):
+        x0, _, x1, _ = self.region("main")
+        return x0 + (x1 - x0) * (i + 1) / (n + 1)
 
     def mid(self, name):
         x0, y0, x1, y1 = self.region(name)
@@ -180,16 +255,8 @@ class Video:
             d.ellipse([w * (cx - r), h * (cy - r * 1.6), w * (cx + r), h * (cy + r * 1.6)], fill=(255, 255, 255, 200))
         return im
 
-    def background(self, t, theme):
-        img = self._bg(theme).copy()
-        cw = int(min(self.W, self.H) * 0.28)
-        cl = self._cloud(cw)
-        for k in range(3):
-            speed = 18 + k * 9
-            x = (k * self.W * 0.42 + t * speed) % (self.W + cw) - cw
-            y = self.H * (0.03 + 0.07 * k) if not self.portrait else self.H * (0.02 + 0.035 * k)
-            img.paste(cl, (int(x), int(y)), cl)
-        return img
+    def background(self, t, place):
+        return fonlar.frame(place, self.W, self.H, t)
 
     # ---------------------------------------------------------- render
     @property
@@ -200,7 +267,7 @@ class Video:
         total = self.duration
         tmpdir = tempfile.mkdtemp()
         wav = os.path.join(tmpdir, "a.wav")
-        audio.mix(total, self.bpm, self.seed, self.voices, self.effects, wav)
+        audio.mix(total, self.bpm, self.seed, self.voices, self.effects, wav, getattr(self, "instrument", None))
         cmd = [audio.FF, "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{self.W}x{self.H}",
                "-r", str(self.fps), "-i", "-", "-i", wav, "-c:v", "libx264", "-preset", preset, "-crf", str(crf),
                "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", out_path]
@@ -212,9 +279,10 @@ class Video:
             t = i / self.fps
             while si + 1 < len(scenes) and t >= scenes[si + 1][0]:
                 si += 1
-            st, en, draw, theme = scenes[si]
-            img = self.background(t, theme)
+            st, en, draw, place, tmode = scenes[si]
+            img = self.background(t, place)
             draw(img, t)
+            self.draw_tobi(img, t, tmode)
             p.stdin.write(img.tobytes())
             if progress and i % (self.fps * 10) == 0:
                 progress(i / nframes)

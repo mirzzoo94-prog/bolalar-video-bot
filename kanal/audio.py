@@ -75,6 +75,17 @@ def tone(freq, dur, kind="pluck"):
     if kind == "bass":
         w = np.sin(2 * np.pi * freq * t) + 0.25 * np.sin(2 * np.pi * freq * 2 * t)
         return w * _env(n, 0.30, 0.01)
+    if kind == "marimba":
+        w = np.sin(2 * np.pi * freq * t) + 0.35 * np.sin(2 * np.pi * freq * 4 * t) * np.exp(-t / 0.03)
+        return w * _env(n, 0.18, 0.002)
+    if kind == "piano":
+        w = sum(np.sin(2 * np.pi * freq * k * t) * np.exp(-t * k * 1.5) / k ** 1.3 for k in range(1, 7))
+        return w * _env(n, 0.6, 0.003)
+    if kind == "flute":
+        vib = 1 + 0.004 * np.sin(2 * np.pi * 5 * t)
+        w = np.sin(2 * np.pi * freq * vib * t) + 0.15 * np.sin(2 * np.pi * 2 * freq * t)
+        e = np.minimum(1, t / 0.04) * np.minimum(1, np.maximum(0, (dur - t) / 0.08))
+        return w * e * 0.8
     if kind == "pad":
         w = sum(np.sin(2 * np.pi * freq * k * t) / k ** 1.6 for k in range(1, 5))
         e = np.minimum(1, t / 0.05) * np.exp(-t / 0.5)
@@ -120,9 +131,14 @@ MINOR_DEGREES = {2, 4, 9}
 RHYTHMS = [[1, 1, 1, 1], [.5, .5, 1, 1, 1], [1, .5, .5, 2], [1.5, .5, 1, 1], [.5, .5, .5, .5, 2], [2, 1, 1]]
 
 
-def music(total, bpm, seed):
+INSTRUMENTS = [("bell", "pluck"), ("marimba", "pluck"), ("piano", "piano"), ("flute", "marimba"),
+               ("bell", "piano"), ("marimba", "marimba"), ("flute", "pluck")]
+
+
+def music(total, bpm, seed, instrument=None):
     """A cheerful, repeating 4-bar tune (original, generated from the seed) for `total` seconds."""
     rng = random.Random(seed)
+    lead, comp = instrument or INSTRUMENTS[seed % len(INSTRUMENTS)]
     nrng = np.random.default_rng(seed)
     beat = 60.0 / bpm
     bar = beat * 4
@@ -160,7 +176,7 @@ def music(total, bpm, seed):
         # ukulele strum on every beat, quieter off-beats
         for k in range(4):
             for j, m in enumerate(triad):
-                _add(buf, tone(_midi(m), beat * 1.2, "pluck"), t0 + k * beat + j * 0.012, 0.09 if k % 2 == 0 else 0.06)
+                _add(buf, tone(_midi(m), beat * 1.2, comp), t0 + k * beat + j * 0.012, (0.09 if k % 2 == 0 else 0.06) * (0.8 if comp == "piano" else 1))
         # drums
         for k in range(4):
             if k % 2 == 0:
@@ -172,7 +188,7 @@ def music(total, bpm, seed):
         if (bi // 8) % 2 == 0:
             for pos, dur, note in motif:
                 if int(pos // 4) == bi % 4:
-                    _add(buf, tone(_midi(key + note + 12), dur * beat + 0.3, "bell"), t0 + (pos % 4) * beat, 0.16)
+                    _add(buf, tone(_midi(key + note + 12), dur * beat + (0.02 if lead == "flute" else 0.3), lead), t0 + (pos % 4) * beat, 0.16)
     return buf[: int(total * SR)]
 
 
@@ -202,7 +218,7 @@ def sfx(name, seed=0):
 
 
 # ---------------------------------------------------------------- mixing
-def mix(total, bpm, seed, voices, effects, path):
+def mix(total, bpm, seed, voices, effects, path, instrument=None):
     """voices: [(start, pcm)], effects: [(start, name)]. Writes a wav file to path."""
     n = int(total * SR)
     v = np.zeros(n, np.float32)
@@ -211,7 +227,7 @@ def mix(total, bpm, seed, voices, effects, path):
     fx = np.zeros(n, np.float32)
     for i, (st, name) in enumerate(effects):
         _add(fx, sfx(name, i), st)
-    m = music(total, bpm, seed)[:n]
+    m = music(total, bpm, seed, instrument)[:n]
     if len(m) < n:
         m = np.pad(m, (0, n - len(m)))
     # duck the music under the voice

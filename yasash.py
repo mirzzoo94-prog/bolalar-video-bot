@@ -10,7 +10,14 @@ from kanal import darslar
 
 args = [a for a in sys.argv[1:] if a != "--preview"]
 preview = "--preview" in sys.argv
-if args[0] == "short":
+if args[0] == "plan":
+    import json
+    from kanal import reja, epizod
+    p = reja.plan(args[1], int(args[2]), {})
+    print(json.dumps(p, indent=1)[:3000])
+    v, meta = epizod.build(p)
+    out = args[3]
+elif args[0] == "short":
     v, meta = darslar.short(int(args[2]), args[1])
     out = args[3]
 else:
@@ -20,10 +27,11 @@ print(f"duration {v.duration:.1f}s  scenes {len(v.scenes)}")
 print(meta["title"])
 if preview:
     base = os.path.splitext(out)[0]
-    for i, (st, en, draw, theme) in enumerate(sorted(v.scenes, key=lambda s: s[0])):
+    for i, (st, en, draw, place, tmode) in enumerate(sorted(v.scenes, key=lambda s: s[0])):
         t = st + (en - st) * 0.8
-        img = v.background(t, theme)
+        img = v.background(t, place)
         draw(img, t)
+        v.draw_tobi(img, t, tmode)
         img.save(f"{base}_{i:02d}.png")
 else:
     t0 = time.time()
