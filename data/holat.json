@@ -1,7 +1,7 @@
 {
  "offset": 22213028,
  "episode": 1,
- "short_n": 2,
+ "short_n": 3,
  "queue": [
   [
    683799756,
@@ -23,9 +23,14 @@
   "topics": [
    "counting",
    "colors",
-   "adding"
+   "adding",
+   "patterns"
   ],
-  "places": [],
-  "titles": []
+  "places": [
+   "meadow"
+  ],
+  "titles": [
+   "Tobi Bear Sunny Meadow Picnic Patterns"
+  ]
  }
 }
