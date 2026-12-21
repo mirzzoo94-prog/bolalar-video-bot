@@ -1,0 +1,225 @@
+"""Timeline + renderer. A lesson calls say()/wait()/fx() to lay out sound on a beat grid and
+add_scene() to register a draw function; render() turns it into an mp4."""
+import math
+import os
+import random
+import subprocess
+import tempfile
+from functools import lru_cache
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+from . import audio
+from .sprites import sprite
+
+FONT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "shrift", "Fredoka.ttf")
+
+THEMES = [  # (top colour, bottom colour) of the sky gradient
+    ((255, 236, 200), (255, 205, 170)),
+    ((200, 235, 255), (160, 210, 250)),
+    ((220, 250, 210), (180, 230, 170)),
+    ((250, 220, 245), (225, 195, 245)),
+    ((255, 250, 205), (250, 225, 150)),
+    ((210, 245, 245), (170, 225, 230)),
+]
+INK = (60, 40, 80)
+
+
+@lru_cache(maxsize=64)
+def font(size):
+    f = ImageFont.truetype(FONT, max(8, int(size)))
+    try:
+        f.set_variation_by_name("Bold")
+    except Exception:
+        pass
+    return f
+
+
+def ease_pop(x):
+    """0..1 -> scale with a small overshoot (cartoon pop)."""
+    if x <= 0:
+        return 0.0
+    if x >= 1:
+        return 1.0
+    return 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2
+
+
+class Video:
+    def __init__(self, W, H, bpm=100, seed=0, fps=30):
+        self.W, self.H, self.fps, self.bpm, self.seed = W, H, fps, bpm, seed
+        self.beat = 60.0 / bpm
+        self.t = 0.0
+        self.voices, self.effects, self.scenes = [], [], []
+        self.rng = random.Random(seed)
+        self.portrait = H > W
+        self.theme = 0
+
+    # ---------------------------------------------------------- timeline
+    def align(self, beats=1):
+        b = self.beat * beats
+        self.t = math.ceil(self.t / b - 1e-6) * b
+
+    def say(self, text, beats=1, **kw):
+        """Speak text starting on the next beat (or every `beats` beats). Returns (start, end)."""
+        self.align(beats)
+        pcm = audio.tts(text, **kw)
+        st = self.t
+        self.voices.append((st, pcm))
+        self.t += len(pcm) / audio.SR
+        return st, self.t
+
+    def sing(self, text, **kw):
+        """A chant line: starts on a bar, a little higher and brighter."""
+        return self.say(text, beats=4, pitch="+15Hz", rate="+5%", **kw)
+
+    def wait(self, beats):
+        self.t += beats * self.beat
+
+    def fx(self, name, at=None):
+        self.effects.append((self.t if at is None else at, name))
+
+    def add_scene(self, start, draw):
+        self.scenes.append((start, self.t, draw, self.theme))
+        self.theme = (self.theme + 1) % len(THEMES)
+
+    # ---------------------------------------------------------- drawing helpers
+    def bounce(self, t, amount=1.0, phase=0.0):
+        """Up-and-down hop in time with the music (0..1)."""
+        return abs(math.sin(math.pi * (t / self.beat + phase))) * amount
+
+    def text(self, img, s, cx, cy, size, fill=INK, stroke=(255, 255, 255), sw=None, scale=1.0):
+        if scale <= 0.02 or not s:
+            return
+        size = size * scale
+        f = font(size)
+        d = ImageDraw.Draw(img)
+        sw = int(size * 0.09) if sw is None else sw
+        box = d.textbbox((0, 0), s, font=f, stroke_width=sw)
+        w, h = box[2] - box[0], box[3] - box[1]
+        # shrink to fit the width
+        maxw = self.W * 0.92
+        if w > maxw:
+            return self.text(img, s, cx, cy, size * maxw / w / scale * scale, fill, stroke, None, 1.0)
+        d.text((cx - w / 2 - box[0], cy - h / 2 - box[1]), s, font=f, fill=fill, stroke_width=sw, stroke_fill=stroke)
+
+    def obj(self, img, name, cx, cy, size, color=None, scale=1.0, alpha=1.0, angle=0):
+        if scale <= 0.02 or alpha <= 0.02:
+            return
+        s = int(size * scale) // 4 * 4
+        if s < 8:
+            return
+        sp = sprite(name, s, color)
+        if angle:
+            sp = sp.rotate(angle, expand=True, resample=Image.BICUBIC)
+        if alpha < 1:
+            sp = sp.copy()
+            sp.putalpha(sp.getchannel("A").point(lambda a: int(a * alpha)))
+        img.paste(sp, (int(cx - sp.width / 2), int(cy - sp.height / 2)), sp)
+
+    def grid(self, n, box):
+        """Centres and cell size for n items inside box=(x0, y0, x1, y1)."""
+        x0, y0, x1, y1 = box
+        bw, bh = x1 - x0, y1 - y0
+        best = None
+        for cols in range(1, n + 1):
+            rows = math.ceil(n / cols)
+            cell = min(bw / cols, bh / rows)
+            if best is None or cell > best[0]:
+                best = (cell, cols, rows)
+        cell, cols, rows = best
+        pts = []
+        oy = y0 + (bh - rows * cell) / 2
+        for i in range(n):
+            r, c = divmod(i, cols)
+            in_row = min(cols, n - r * cols)
+            ox = x0 + (bw - in_row * cell) / 2
+            pts.append((ox + (c + 0.5) * cell, oy + (r + 0.5) * cell))
+        return pts, cell
+
+    # regions as fractions of the frame
+    def region(self, name):
+        W, H = self.W, self.H
+        if self.portrait:
+            r = {"title": (0.11, 0.20), "main": (0.24, 0.74), "cap": (0.78, 0.90)}[name]
+        else:
+            r = {"title": (0.06, 0.18), "main": (0.21, 0.79), "cap": (0.82, 0.94)}[name]
+        return (W * 0.05, H * r[0], W * 0.95, H * r[1])
+
+    def mid(self, name):
+        x0, y0, x1, y1 = self.region(name)
+        return (x0 + x1) / 2, (y0 + y1) / 2
+
+    @property
+    def unit(self):
+        """Base text size."""
+        return min(self.W, self.H) * 0.1
+
+    # ---------------------------------------------------------- background
+    @lru_cache(maxsize=16)
+    def _bg(self, theme):
+        top, bot = THEMES[theme]
+        g = np.linspace(0, 1, self.H)[:, None]
+        arr = (np.array(top)[None, :] * (1 - g) + np.array(bot)[None, :] * g)
+        arr = np.repeat(arr[:, None, :], self.W, axis=1).astype(np.uint8)
+        img = Image.fromarray(arr, "RGB")
+        d = ImageDraw.Draw(img)
+        # rolling green hills at the bottom
+        for k, (col, hgt) in enumerate((((150, 215, 120), 0.10), ((120, 195, 100), 0.06))):
+            pts = [(x, self.H * (1 - hgt) + math.sin(x / self.W * math.pi * 2 + k) * self.H * 0.02)
+                   for x in range(0, self.W + 20, 20)]
+            d.polygon(pts + [(self.W, self.H), (0, self.H)], fill=col)
+        return img
+
+    @lru_cache(maxsize=4)
+    def _cloud(self, w):
+        h = int(w * 0.55)
+        im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        for cx, cy, r in ((.3, .62, .26), (.55, .45, .32), (.75, .62, .22), (.5, .7, .25)):
+            d.ellipse([w * (cx - r), h * (cy - r * 1.6), w * (cx + r), h * (cy + r * 1.6)], fill=(255, 255, 255, 200))
+        return im
+
+    def background(self, t, theme):
+        img = self._bg(theme).copy()
+        cw = int(min(self.W, self.H) * 0.28)
+        cl = self._cloud(cw)
+        for k in range(3):
+            speed = 18 + k * 9
+            x = (k * self.W * 0.42 + t * speed) % (self.W + cw) - cw
+            y = self.H * (0.03 + 0.07 * k) if not self.portrait else self.H * (0.02 + 0.035 * k)
+            img.paste(cl, (int(x), int(y)), cl)
+        return img
+
+    # ---------------------------------------------------------- render
+    @property
+    def duration(self):
+        return self.t + 1.0
+
+    def render(self, out_path, crf=23, preset="veryfast", progress=None):
+        total = self.duration
+        tmpdir = tempfile.mkdtemp()
+        wav = os.path.join(tmpdir, "a.wav")
+        audio.mix(total, self.bpm, self.seed, self.voices, self.effects, wav)
+        cmd = [audio.FF, "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{self.W}x{self.H}",
+               "-r", str(self.fps), "-i", "-", "-i", wav, "-c:v", "libx264", "-preset", preset, "-crf", str(crf),
+               "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", out_path]
+        p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+        nframes = int(total * self.fps)
+        scenes = sorted(self.scenes, key=lambda s: s[0])
+        si = 0
+        for i in range(nframes):
+            t = i / self.fps
+            while si + 1 < len(scenes) and t >= scenes[si + 1][0]:
+                si += 1
+            st, en, draw, theme = scenes[si]
+            img = self.background(t, theme)
+            draw(img, t)
+            p.stdin.write(img.tobytes())
+            if progress and i % (self.fps * 10) == 0:
+                progress(i / nframes)
+        p.stdin.close()
+        if p.wait() != 0:
+            raise RuntimeError("ffmpeg failed")
+        os.remove(wav)
+        return out_path

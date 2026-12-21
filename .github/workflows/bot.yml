@@ -1,0 +1,35 @@
+name: video-bot
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"   # har 10 daqiqada
+  workflow_dispatch:
+
+permissions:
+  contents: write             # data/holat.json ni saqlash uchun
+
+concurrency:
+  group: video-bot
+  cancel-in-progress: false
+
+jobs:
+  ishlash:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: git sozlash
+        run: |
+          git config user.name "video-bot"
+          git config user.email "video-bot@users.noreply.github.com"
+      - name: Bot
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          OWNER_ID: ${{ secrets.OWNER_ID }}
+          PYTHONIOENCODING: utf-8
+        run: python -m kanal.bot
