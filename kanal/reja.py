@@ -146,9 +146,19 @@ def gemini(prompt):
         return None
     body = {"systemInstruction": {"parts": [{"text": SYSTEM}]}, "contents": [{"role": "user", "parts": [{"text": prompt}]}],
             "generationConfig": {"temperature": 1.0, "responseMimeType": "application/json"}}
+    for rnd in range(3):  # when Google is busy (503), wait and go round the models again
+        if rnd:
+            time.sleep(90)
+        ans = _gemini_round(body, key)
+        if ans is not None:
+            return ans
+    return None
+
+
+def _gemini_round(body, key):
     for model in MODELS:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-        for attempt in range(3):
+        for attempt in range(2):
             try:
                 req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={
                     "Content-Type": "application/json", "x-goog-api-key": key})
@@ -159,7 +169,7 @@ def gemini(prompt):
             except urllib.error.HTTPError as e:
                 print(f"Gemini {model} {e.code}: {e.read().decode(errors='ignore')[:200]}")
                 if e.code in (429, 500, 503):
-                    time.sleep(15 * (attempt + 1))
+                    time.sleep(10 * (attempt + 1))
                     continue
                 break
             except Exception as e:
