@@ -1,6 +1,6 @@
 {
  "offset": 22213028,
- "episode": 1,
+ "episode": 2,
  "short_n": 3,
  "queue": [],
  "slots": {
@@ -18,13 +18,19 @@
    "counting",
    "colors",
    "adding",
-   "patterns"
+   "patterns",
+   "subtracting",
+   "more or less",
+   "shapes",
+   "big and small"
   ],
   "places": [
-   "meadow"
+   "meadow",
+   "winter"
   ],
   "titles": [
-   "Tobi Bear Sunny Meadow Picnic Patterns"
+   "Tobi Bear Sunny Meadow Picnic Patterns",
+   "Learn Subtracting, More Or Less, Shapes, Big And Small with Tobi"
   ]
  }
 }
