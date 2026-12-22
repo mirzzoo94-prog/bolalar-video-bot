@@ -1,6 +1,6 @@
 {
  "offset": 22213030,
- "episode": 3,
+ "episode": 4,
  "short_n": 7,
  "queue": [],
  "slots": {
@@ -37,7 +37,11 @@
    "counting",
    "colors",
    "adding",
-   "big and small"
+   "big and small",
+   "patterns",
+   "subtracting",
+   "more or less",
+   "shapes"
   ],
   "places": [
    "meadow",
@@ -46,7 +50,8 @@
    "ocean",
    "space",
    "candy",
-   "meadow"
+   "meadow",
+   "winter"
   ],
   "titles": [
    "Tobi Bear Sunny Meadow Picnic Patterns",
@@ -55,7 +60,8 @@
    "Tobi Bear Underwater Treasure Hunt",
    "Tobi Bear Space Birthday Orange",
    "Tobi Bear Sweet Candy Land Fun",
-   "Tobi Bear Sunny Meadow Big And Small"
+   "Tobi Bear Sunny Meadow Big And Small",
+   "Tobi Bear Winter Wonderland Snow Games"
   ]
  }
 }
