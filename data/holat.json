@@ -1,7 +1,7 @@
 {
  "offset": 22213030,
  "episode": 4,
- "short_n": 7,
+ "short_n": 8,
  "queue": [],
  "slots": {
   "2026-12-21": [
@@ -42,7 +42,8 @@
    "patterns",
    "subtracting",
    "more or less",
-   "shapes"
+   "shapes",
+   "letters"
   ],
   "places": [
    "meadow",
@@ -52,7 +53,8 @@
    "space",
    "candy",
    "meadow",
-   "winter"
+   "winter",
+   "farm"
   ],
   "titles": [
    "Tobi Bear Sunny Meadow Picnic Patterns",
@@ -62,7 +64,8 @@
    "Tobi Bear Space Birthday Orange",
    "Tobi Bear Sweet Candy Land Fun",
    "Tobi Bear Sunny Meadow Big And Small",
-   "Tobi Bear Winter Wonderland Snow Games"
+   "Tobi Bear Winter Wonderland Snow Games",
+   "Tobi Bear Farm Visit Letters B and C"
   ]
  }
 }
