@@ -1,7 +1,7 @@
 {
  "offset": 22213029,
  "episode": 3,
- "short_n": 5,
+ "short_n": 6,
  "queue": [],
  "slots": {
   "2026-12-21": [
@@ -34,21 +34,24 @@
    "animal sounds",
    "feelings",
    "counting",
-   "colors"
+   "colors",
+   "adding"
   ],
   "places": [
    "meadow",
    "winter",
    "farm",
    "ocean",
-   "space"
+   "space",
+   "candy"
   ],
   "titles": [
    "Tobi Bear Sunny Meadow Picnic Patterns",
    "Learn Subtracting, More Or Less, Shapes, Big And Small with Tobi",
    "Tobi Bear Farm Adventure Letters S and F",
    "Tobi Bear Underwater Treasure Hunt",
-   "Tobi Bear Space Birthday Orange"
+   "Tobi Bear Space Birthday Orange",
+   "Tobi Bear Sweet Candy Land Fun"
   ]
  }
 }
