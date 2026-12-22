@@ -1,6 +1,6 @@
 {
  "offset": 22213029,
- "episode": 2,
+ "episode": 3,
  "short_n": 4,
  "queue": [],
  "slots": {
@@ -27,17 +27,23 @@
    "more or less",
    "shapes",
    "big and small",
-   "letters"
+   "letters",
+   "odd one out",
+   "animal sounds",
+   "feelings",
+   "counting"
   ],
   "places": [
    "meadow",
    "winter",
-   "farm"
+   "farm",
+   "ocean"
   ],
   "titles": [
    "Tobi Bear Sunny Meadow Picnic Patterns",
    "Learn Subtracting, More Or Less, Shapes, Big And Small with Tobi",
-   "Tobi Bear Farm Adventure Letters S and F"
+   "Tobi Bear Farm Adventure Letters S and F",
+   "Tobi Bear Underwater Treasure Hunt"
   ]
  }
 }
