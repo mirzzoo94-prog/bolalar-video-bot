@@ -1,7 +1,7 @@
 {
  "offset": 22213029,
  "episode": 2,
- "short_n": 3,
+ "short_n": 4,
  "queue": [],
  "slots": {
   "2026-12-21": [
@@ -25,15 +25,18 @@
    "subtracting",
    "more or less",
    "shapes",
-   "big and small"
+   "big and small",
+   "letters"
   ],
   "places": [
    "meadow",
-   "winter"
+   "winter",
+   "farm"
   ],
   "titles": [
    "Tobi Bear Sunny Meadow Picnic Patterns",
-   "Learn Subtracting, More Or Less, Shapes, Big And Small with Tobi"
+   "Learn Subtracting, More Or Less, Shapes, Big And Small with Tobi",
+   "Tobi Bear Farm Adventure Letters S and F"
   ]
  }
 }
