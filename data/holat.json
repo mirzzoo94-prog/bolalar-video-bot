@@ -2,7 +2,13 @@
  "offset": 22213030,
  "episode": 4,
  "short_n": 9,
- "queue": [],
+ "queue": [
+  [
+   683799756,
+   "long",
+   null
+  ]
+ ],
  "slots": {
   "2026-12-21": [
    "07-short",
@@ -21,7 +27,8 @@
    "19-short"
   ],
   "2026-12-23": [
-   "07-short"
+   "07-short",
+   "09-long"
   ]
  },
  "history": {
