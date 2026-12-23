@@ -1,6 +1,6 @@
 {
  "offset": 22213030,
- "episode": 5,
+ "episode": 6,
  "short_n": 11,
  "queue": [],
  "slots": {
@@ -57,10 +57,13 @@
    "counting",
    "colors",
    "adding",
-   "big and small"
+   "big and small",
+   "patterns",
+   "subtracting",
+   "more or less",
+   "shapes"
   ],
   "places": [
-   "winter",
    "farm",
    "ocean",
    "space",
@@ -71,7 +74,8 @@
    "ocean",
    "space",
    "candy",
-   "forest"
+   "forest",
+   "meadow"
   ],
   "titles": [
    "Tobi Bear Sunny Meadow Picnic Patterns",
@@ -86,7 +90,8 @@
    "Tobi Bear Under The Sea Odd One Out",
    "Tobi Bear Space Rocket Animal Friends and Colors",
    "Tobi Bear Candy Land Magic Addition",
-   "Tobi Bear Forest Frog Big and Small"
+   "Tobi Bear Forest Frog Big and Small",
+   "Tobi Bear Meadow Art Show and Math"
   ]
  }
 }
