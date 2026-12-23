@@ -1,7 +1,7 @@
 {
  "offset": 22213030,
  "episode": 5,
- "short_n": 10,
+ "short_n": 11,
  "queue": [],
  "slots": {
   "2026-12-21": [
@@ -55,10 +55,10 @@
    "feelings",
    "counting",
    "colors",
-   "adding"
+   "adding",
+   "big and small"
   ],
   "places": [
-   "meadow",
    "winter",
    "farm",
    "ocean",
@@ -69,7 +69,8 @@
    "farm",
    "ocean",
    "space",
-   "candy"
+   "candy",
+   "forest"
   ],
   "titles": [
    "Tobi Bear Sunny Meadow Picnic Patterns",
@@ -83,7 +84,8 @@
    "Tobi Bear Farm Visit Letters B and C",
    "Tobi Bear Under The Sea Odd One Out",
    "Tobi Bear Space Rocket Animal Friends and Colors",
-   "Tobi Bear Candy Land Magic Addition"
+   "Tobi Bear Candy Land Magic Addition",
+   "Tobi Bear Forest Frog Big and Small"
   ]
  }
 }
