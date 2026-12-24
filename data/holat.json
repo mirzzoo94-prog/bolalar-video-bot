@@ -1,7 +1,7 @@
 {
  "offset": 22213035,
  "episode": 8,
- "short_n": 17,
+ "short_n": 18,
  "queue": [
   [
    "k9c48b60adc02129b",
@@ -38,7 +38,6 @@
  },
  "history": {
   "topics": [
-   "shapes",
    "big and small",
    "letters",
    "odd one out",
@@ -77,10 +76,10 @@
    "more or less",
    "shapes",
    "letters",
-   "more or less"
+   "more or less",
+   "odd one out"
   ],
   "places": [
-   "space",
    "candy",
    "forest",
    "meadow",
@@ -91,7 +90,8 @@
    "beach",
    "winter",
    "forest",
-   "farm"
+   "farm",
+   "space"
   ],
   "titles": [
    "Tobi Bear Sunny Meadow Picnic Patterns",
@@ -115,7 +115,8 @@
    "Tobi Bear Beach Day Big And Small",
    "Tobi Bear Snowy Winter Land Fun",
    "Tobi Bear Forest Letters I and E",
-   "Tobi Bear Farm More Or Less"
+   "Tobi Bear Farm More Or Less",
+   "Tobi Bear Space Picnic Odd One Out"
   ]
  }
 }
