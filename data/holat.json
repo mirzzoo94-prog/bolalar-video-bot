@@ -1,6 +1,6 @@
 {
  "offset": 22213035,
- "episode": 8,
+ "episode": 9,
  "short_n": 18,
  "queue": [],
  "slots": {
@@ -32,10 +32,6 @@
  },
  "history": {
   "topics": [
-   "big and small",
-   "letters",
-   "odd one out",
-   "animal sounds",
    "feelings",
    "counting",
    "colors",
@@ -71,10 +67,13 @@
    "shapes",
    "letters",
    "more or less",
-   "odd one out"
+   "odd one out",
+   "animal sounds",
+   "feelings",
+   "counting",
+   "colors"
   ],
   "places": [
-   "candy",
    "forest",
    "meadow",
    "farm",
@@ -85,7 +84,8 @@
    "winter",
    "forest",
    "farm",
-   "space"
+   "space",
+   "candy"
   ],
   "titles": [
    "Tobi Bear Sunny Meadow Picnic Patterns",
@@ -110,7 +110,8 @@
    "Tobi Bear Snowy Winter Land Fun",
    "Tobi Bear Forest Letters I and E",
    "Tobi Bear Farm More Or Less",
-   "Tobi Bear Space Picnic Odd One Out"
+   "Tobi Bear Space Picnic Odd One Out",
+   "Tobi Bear Candy Land Adventure and Friends"
   ]
  }
 }
