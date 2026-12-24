@@ -1,7 +1,7 @@
 {
  "offset": 22213033,
  "episode": 8,
- "short_n": 16,
+ "short_n": 17,
  "queue": [],
  "slots": {
   "2026-12-21": [
@@ -39,7 +39,6 @@
  },
  "history": {
   "topics": [
-   "more or less",
    "shapes",
    "big and small",
    "letters",
@@ -78,10 +77,10 @@
    "subtracting",
    "more or less",
    "shapes",
-   "letters"
+   "letters",
+   "more or less"
   ],
   "places": [
-   "ocean",
    "space",
    "candy",
    "forest",
@@ -92,7 +91,8 @@
    "candy",
    "beach",
    "winter",
-   "forest"
+   "forest",
+   "farm"
   ],
   "titles": [
    "Tobi Bear Sunny Meadow Picnic Patterns",
@@ -115,7 +115,8 @@
    "Tobi Bear Candy Land Party Addition",
    "Tobi Bear Beach Day Big And Small",
    "Tobi Bear Snowy Winter Land Fun",
-   "Tobi Bear Forest Letters I and E"
+   "Tobi Bear Forest Letters I and E",
+   "Tobi Bear Farm More Or Less"
   ]
  }
 }
