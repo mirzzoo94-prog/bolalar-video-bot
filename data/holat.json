@@ -1,6 +1,6 @@
 {
  "offset": 22213030,
- "episode": 7,
+ "episode": 8,
  "short_n": 15,
  "queue": [],
  "slots": {
@@ -38,10 +38,6 @@
  },
  "history": {
   "topics": [
-   "counting",
-   "colors",
-   "adding",
-   "patterns",
    "subtracting",
    "more or less",
    "shapes",
@@ -77,10 +73,13 @@
    "counting",
    "colors",
    "adding",
-   "big and small"
+   "big and small",
+   "patterns",
+   "subtracting",
+   "more or less",
+   "shapes"
   ],
   "places": [
-   "winter",
    "farm",
    "ocean",
    "space",
@@ -91,7 +90,8 @@
    "ocean",
    "space",
    "candy",
-   "beach"
+   "beach",
+   "winter"
   ],
   "titles": [
    "Tobi Bear Sunny Meadow Picnic Patterns",
@@ -112,7 +112,8 @@
    "Tobi Bear Sea Sleepover Odd One Out",
    "Tobi Bear Space Sleepover and Animal Sounds",
    "Tobi Bear Candy Land Party Addition",
-   "Tobi Bear Beach Day Big And Small"
+   "Tobi Bear Beach Day Big And Small",
+   "Tobi Bear Snowy Winter Land Fun"
   ]
  }
 }
