@@ -32,5 +32,6 @@ jobs:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           OWNER_ID: ${{ secrets.OWNER_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          QONGIROQ: ${{ vars.QONGIROQ }}
           PYTHONIOENCODING: utf-8
         run: python -m kanal.bot

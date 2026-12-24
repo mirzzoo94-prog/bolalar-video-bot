@@ -2,6 +2,7 @@
 Every day it makes 4 Shorts and 2 long (8-minute) videos on a timetable, and more on request.
 Each video comes with a ready YouTube title, description and tags; long ones also with a thumbnail."""
 import datetime as dt
+import hashlib
 import json
 import os
 import subprocess
@@ -26,6 +27,7 @@ TZ = dt.timezone(dt.timedelta(hours=5))  # Tashkent
 
 # Tashkent-time timetable: (hour, kind)
 WAIT_ANSWER = 10 * 60
+WAIT_MORE = 2 * 60
 SLOTS = [(7, "short"), (9, "long"), (11, "short"), (15, "short"), (17, "long"), (19, "short")]
 
 TOPIC_BUTTONS = {
@@ -282,12 +284,24 @@ def on_message(m, st, people):
         send(chat, HELP)
 
 
+def bell(on):
+    """off while we read messages ourselves; on afterwards, so the next message starts a new run at once"""
+    url = os.environ.get("QONGIROQ", "")
+    if not on:
+        tg("deleteWebhook", drop_pending_updates=False)
+    elif url:
+        secret = hashlib.sha256(("qongiroq" + TOKEN).encode()).hexdigest()
+        print("bell", bool(tg("setWebhook", url=url, secret_token=secret, max_connections=1,
+                              allowed_updates=["message", "callback_query"])))
+
+
 def main():
     if not TOKEN:
         sys.exit("TELEGRAM_TOKEN is not set")
     st = load()
     people = azolar.load()
     until = 0
+    bell(False)
     while True:
         ups = tg("getUpdates", offset=st["offset"], timeout=25 if until else 0, allowed_updates=["message", "callback_query"]) or []
         for u in ups:
@@ -301,10 +315,11 @@ def main():
                 traceback.print_exc()
         if ups:
             save(st, "buyruqlar")
-        if people["sorov"] and ups and not until:
-            until = time.time() + WAIT_ANSWER  # somebody waits for the owner's yes: stay a little, answer at once
-        if not until or time.time() > until or not people["sorov"]:
+        if ups:  # somebody is here: stay a little, longer if a newcomer waits for the owner's yes
+            until = max(until, time.time() + (WAIT_ANSWER if people["sorov"] else WAIT_MORE))
+        if st["queue"] or time.time() > until:
             break
+    bell(True)
 
     if OWNERS:
         for kind in due_slots(st, dt.datetime.now(TZ)):
