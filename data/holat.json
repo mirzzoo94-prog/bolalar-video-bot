@@ -1,8 +1,19 @@
 {
- "offset": 22213033,
+ "offset": 22213035,
  "episode": 8,
  "short_n": 17,
- "queue": [],
+ "queue": [
+  [
+   "k9c48b60adc02129b",
+   "short",
+   "odd one out"
+  ],
+  [
+   "k9c48b60adc02129b",
+   "long",
+   null
+  ]
+ ],
  "slots": {
   "2026-12-21": [
    "07-short",
