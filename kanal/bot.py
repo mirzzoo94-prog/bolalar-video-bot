@@ -12,7 +12,7 @@ import traceback
 
 import requests
 
-from . import epizod, reja
+from . import azolar, epizod, reja
 from .audio import FF
 from .engine import Video
 from .mascot import tobi
@@ -25,6 +25,7 @@ API = f"https://api.telegram.org/bot{TOKEN}/"
 TZ = dt.timezone(dt.timedelta(hours=5))  # Tashkent
 
 # Tashkent-time timetable: (hour, kind)
+WAIT_ANSWER = 10 * 60
 SLOTS = [(7, "short"), (9, "long"), (11, "short"), (15, "short"), (17, "long"), (19, "short")]
 
 TOPIC_BUTTONS = {
@@ -114,7 +115,7 @@ def save(st, msg="holat"):
     with open(HOLAT, "w", encoding="utf8") as f:
         json.dump(st, f, indent=1, ensure_ascii=False)
     if os.environ.get("GITHUB_ACTIONS"):
-        subprocess.run(["git", "add", HOLAT], cwd=ROOT)
+        subprocess.run(["git", "add", os.path.dirname(HOLAT)], cwd=ROOT)
         if subprocess.run(["git", "commit", "-q", "-m", msg], cwd=ROOT).returncode == 0:
             for _ in range(3):
                 if subprocess.run(["git", "push", "-q"], cwd=ROOT).returncode == 0:
@@ -157,7 +158,8 @@ def thumbnail(p, meta, path):
     return path
 
 
-def make(chat, kind, topic, st):
+def make(chats, kind, topic, st):
+    """chats: everybody who gets this video (the daily ones go to the owner and to approved users)"""
     tmp = tempfile.mkdtemp()
     if kind == "long":
         st["episode"] += 1
@@ -173,21 +175,24 @@ def make(chat, kind, topic, st):
     save(st, "reja")
     v, meta = epizod.build(p)
     topics_uz = ", ".join(next((k for k, t in TOPIC_BUTTONS.items() if t == x), x) for x in meta["topics"])
-    send(chat, f"⏳ {label} tayyorlanyapti ({int(v.duration)} soniya)\nMavzu: {topics_uz}\nJoy: {p['place']}"
-               + ("" if p.get("ai") else "\n(Gemini javob bermadi, tayyor matnlar ishlatildi)"))
+    for chat in chats:
+        send(chat, f"⏳ {label} tayyorlanyapti ({int(v.duration)} soniya)\nMavzu: {topics_uz}\nJoy: {p['place']}"
+                   + ("" if p.get("ai") else "\n(Gemini javob bermadi, tayyor matnlar ishlatildi)"))
     out = os.path.join(tmp, f"{kind}_{num}.mp4")
     t0 = time.time()
     v.render(out, crf=24 if kind == "long" else 22)
     print(f"rendered {out} in {time.time() - t0:.0f}s, {os.path.getsize(out) / 1e6:.1f} MB")
     out = shrink(out, v.duration)
-    if not send_video(chat, out, f"{label}\n\n{meta['title']}", v.W, v.H, v.duration):
-        send(chat, "❌ Videoni yuborib bo'lmadi.")
-        return
-    if kind == "long":
-        send_photo(chat, thumbnail(p, meta, os.path.join(tmp, "thumb.png")), "🖼 YouTube uchun muqova (Thumbnail)")
-    send(chat, f"📋 YouTube uchun (nusxa olib qo'ying):\n\nSARLAVHA (Title):\n{meta['title']}\n\n"
-               f"TAVSIF (Description):\n{meta['description']}\n\nTEGLAR (Tags):\n{', '.join(meta['tags'])}\n\n"
-               f"✅ \"Made for kids\" ni belgilashni unutmang.")
+    thumb = thumbnail(p, meta, os.path.join(tmp, "thumb.png")) if kind == "long" else None
+    for chat in chats:
+        if not send_video(chat, out, f"{label}\n\n{meta['title']}", v.W, v.H, v.duration):
+            send(chat, "❌ Videoni yuborib bo'lmadi.")
+            continue
+        if thumb:
+            send_photo(chat, thumb, "🖼 YouTube uchun muqova (Thumbnail)")
+        send(chat, f"📋 YouTube uchun (nusxa olib qo'ying):\n\nSARLAVHA (Title):\n{meta['title']}\n\n"
+                   f"TAVSIF (Description):\n{meta['description']}\n\nTEGLAR (Tags):\n{', '.join(meta['tags'])}\n\n"
+                   f"✅ \"Made for kids\" ni belgilashni unutmang.")
 
 
 # ---------------------------------------------------------------- main
@@ -205,47 +210,115 @@ def due_slots(st, now):
     return out
 
 
+def ask_owner(chat, user, people):
+    """a stranger pressed Start: the owner gets one question with two buttons"""
+    uid = str(user["id"])
+    if uid in people["sorov"]:
+        return tg("sendMessage", chat_id=chat, text="⏳ So'rovingiz yuborilgan, egasining javobini kuting.")
+    if len(people["sorov"]) >= 30:
+        return None
+    name = (" ".join(x for x in (user.get("first_name"), user.get("last_name")) if x) or "Nomsiz")[:60]
+    people["sorov"][uid] = name + (f" (@{user['username']})" if user.get("username") else "")
+    azolar.save(people)
+    tg("sendMessage", chat_id=chat, text="Bu shaxsiy bot. Egasidan ruxsat so'radim, ruxsat bersa yozaman.")
+    for owner in OWNERS:
+        tg("sendMessage", chat_id=owner, text=f"👤 Botdan foydalanmoqchi: {people['sorov'][uid]}\n\nRuxsat berasizmi?",
+           reply_markup={"inline_keyboard": [[{"text": "✅ Ruxsat", "callback_data": f"ber:{uid}"},
+                                              {"text": "❌ Yo'q", "callback_data": f"rad:{uid}"}]]})
+
+
+def on_button(q, people):
+    tg("answerCallbackQuery", callback_query_id=q["id"])
+    owner = q["from"]["id"]
+    if owner not in OWNERS:
+        return
+    act, _, uid = q.get("data", "").partition(":")
+    if act == "chiq":
+        name = people["azo"].pop(uid, None)
+        azolar.save(people)
+        send(owner, f"{name} olib tashlandi." if name else "Bu odam ro'yxatda yo'q.")
+    elif act in ("ber", "rad"):
+        name = people["sorov"].pop(uid, None)
+        if not name:
+            return
+        if act == "ber":
+            people["azo"][uid] = name
+        azolar.save(people)
+        send(owner, f"✅ {name} endi botdan foydalana oladi.\nRo'yxat: /azolar" if act == "ber" else f"❌ {name} rad etildi.")
+        if act == "ber":
+            send(int(uid), "✅ Ruxsat berildi!\n\n" + HELP)
+
+
+def on_message(m, st, people):
+    chat = m.get("chat", {}).get("id")
+    uid = m.get("from", {}).get("id")
+    text = (m.get("text") or "").strip()
+    if not chat:
+        return
+    if uid not in OWNERS and str(uid) not in people["azo"]:
+        if chat == uid and text.startswith("/start"):
+            ask_owner(chat, m["from"], people)
+        elif chat == uid:
+            tg("sendMessage", chat_id=chat, text="Bu shaxsiy bot. Ruxsat so'rash uchun /start bosing.")
+        return
+    if text == "/azolar" and uid in OWNERS and chat == uid:
+        if people["azo"]:
+            tg("sendMessage", chat_id=chat, text="👥 Foydalanuvchilar. Olib tashlash uchun ismini bosing:",
+               reply_markup={"inline_keyboard": [[{"text": "❌ " + n, "callback_data": f"chiq:{k}"}] for k, n in people["azo"].items()]})
+        else:
+            send(chat, "Hozircha botdan faqat siz foydalanasiz.")
+        return
+    job = None
+    if text == "🎲 Yangi Short":
+        job = ["short", None]
+    elif text == "📺 Yangi uzun video":
+        job = ["long", None]
+    elif text in TOPIC_BUTTONS:
+        job = ["short", TOPIC_BUTTONS[text]]
+    if job:
+        st["queue"].append([azolar.kod(uid)] + job)
+        send(chat, f"👍 Qabul qilindi! Navbatda: {len(st['queue'])} ta video.")
+    else:
+        send(chat, HELP)
+
+
 def main():
     if not TOKEN:
         sys.exit("TELEGRAM_TOKEN is not set")
     st = load()
-    ups = tg("getUpdates", offset=st["offset"], timeout=0, allowed_updates=["message"]) or []
-    for u in ups:
-        st["offset"] = u["update_id"] + 1
-        m = u.get("message") or {}
-        chat = m.get("chat", {}).get("id")
-        uid = m.get("from", {}).get("id")
-        text = (m.get("text") or "").strip()
-        if not chat:
-            continue
-        if uid not in OWNERS:
-            tg("sendMessage", chat_id=chat, text="Bu shaxsiy bot. / This is a private bot.")
-            continue
-        job = None
-        if text == "🎲 Yangi Short":
-            job = [chat, "short", None]
-        elif text == "📺 Yangi uzun video":
-            job = [chat, "long", None]
-        elif text in TOPIC_BUTTONS:
-            job = [chat, "short", TOPIC_BUTTONS[text]]
-        if job:
-            st["queue"].append(job)
-            send(chat, f"👍 Qabul qilindi! Navbatda: {len(st['queue'])} ta video.")
-        else:
-            send(chat, HELP)
-    if ups:
-        save(st, "buyruqlar")
+    people = azolar.load()
+    until = 0
+    while True:
+        ups = tg("getUpdates", offset=st["offset"], timeout=25 if until else 0, allowed_updates=["message", "callback_query"]) or []
+        for u in ups:
+            st["offset"] = u["update_id"] + 1
+            try:
+                if "callback_query" in u:
+                    on_button(u["callback_query"], people)
+                else:
+                    on_message(u.get("message") or {}, st, people)
+            except Exception:
+                traceback.print_exc()
+        if ups:
+            save(st, "buyruqlar")
+        if people["sorov"] and ups and not until:
+            until = time.time() + WAIT_ANSWER  # somebody waits for the owner's yes: stay a little, answer at once
+        if not until or time.time() > until or not people["sorov"]:
+            break
 
     if OWNERS:
         for kind in due_slots(st, dt.datetime.now(TZ)):
-            st["queue"].append([min(OWNERS), kind, None])
+            st["queue"].append([azolar.kod(min(OWNERS)), kind, None, "hammaga"])
         save(st, "jadval")
 
     while st["queue"]:
-        chat, kind, topic = st["queue"].pop(0)
+        code, kind, topic, *everyone = st["queue"].pop(0)
         save(st, "navbat")  # taken off the queue first, so a crash cannot repeat it forever
+        chat = azolar.chat_of(code, OWNERS, people)
+        if chat is None:
+            continue
         try:
-            make(chat, kind, topic, st)
+            make([chat] + ([int(x) for x in people["azo"]] if everyone else []), kind, topic, st)
         except Exception:
             traceback.print_exc()
             send(chat, "❌ Xatolik yuz berdi, video chiqmadi. Qaytadan bosib ko'ring.")
