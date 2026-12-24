@@ -1,7 +1,7 @@
 {
  "offset": 22213030,
  "episode": 7,
- "short_n": 13,
+ "short_n": 14,
  "queue": [],
  "slots": {
   "2026-12-21": [
@@ -73,10 +73,10 @@
    "animal sounds",
    "feelings",
    "counting",
-   "colors"
+   "colors",
+   "adding"
   ],
   "places": [
-   "candy",
    "meadow",
    "winter",
    "farm",
@@ -87,7 +87,8 @@
    "meadow",
    "farm",
    "ocean",
-   "space"
+   "space",
+   "candy"
   ],
   "titles": [
    "Tobi Bear Sunny Meadow Picnic Patterns",
@@ -106,7 +107,8 @@
    "Tobi Bear Meadow Art Show and Math",
    "Tobi Bear Farm Letters K and T",
    "Tobi Bear Sea Sleepover Odd One Out",
-   "Tobi Bear Space Sleepover and Animal Sounds"
+   "Tobi Bear Space Sleepover and Animal Sounds",
+   "Tobi Bear Candy Land Party Addition"
   ]
  }
 }
