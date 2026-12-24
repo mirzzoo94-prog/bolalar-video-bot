@@ -1,7 +1,7 @@
 {
  "offset": 22213030,
  "episode": 6,
- "short_n": 12,
+ "short_n": 13,
  "queue": [],
  "slots": {
   "2026-12-21": [
@@ -66,10 +66,10 @@
    "subtracting",
    "more or less",
    "shapes",
-   "letters"
+   "letters",
+   "odd one out"
   ],
   "places": [
-   "ocean",
    "space",
    "candy",
    "meadow",
@@ -80,7 +80,8 @@
    "candy",
    "forest",
    "meadow",
-   "farm"
+   "farm",
+   "ocean"
   ],
   "titles": [
    "Tobi Bear Sunny Meadow Picnic Patterns",
@@ -97,7 +98,8 @@
    "Tobi Bear Candy Land Magic Addition",
    "Tobi Bear Forest Frog Big and Small",
    "Tobi Bear Meadow Art Show and Math",
-   "Tobi Bear Farm Letters K and T"
+   "Tobi Bear Farm Letters K and T",
+   "Tobi Bear Sea Sleepover Odd One Out"
   ]
  }
 }
