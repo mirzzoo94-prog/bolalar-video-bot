@@ -1,6 +1,6 @@
 {
  "offset": 22213030,
- "episode": 6,
+ "episode": 7,
  "short_n": 13,
  "queue": [],
  "slots": {
@@ -68,10 +68,13 @@
    "more or less",
    "shapes",
    "letters",
-   "odd one out"
+   "odd one out",
+   "animal sounds",
+   "feelings",
+   "counting",
+   "colors"
   ],
   "places": [
-   "space",
    "candy",
    "meadow",
    "winter",
@@ -82,7 +85,8 @@
    "forest",
    "meadow",
    "farm",
-   "ocean"
+   "ocean",
+   "space"
   ],
   "titles": [
    "Tobi Bear Sunny Meadow Picnic Patterns",
@@ -100,7 +104,8 @@
    "Tobi Bear Forest Frog Big and Small",
    "Tobi Bear Meadow Art Show and Math",
    "Tobi Bear Farm Letters K and T",
-   "Tobi Bear Sea Sleepover Odd One Out"
+   "Tobi Bear Sea Sleepover Odd One Out",
+   "Tobi Bear Space Sleepover and Animal Sounds"
   ]
  }
 }
