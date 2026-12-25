@@ -1,7 +1,7 @@
 {
  "offset": 22213037,
  "episode": 9,
- "short_n": 18,
+ "short_n": 19,
  "queue": [],
  "slots": {
   "2026-12-22": [
@@ -34,7 +34,6 @@
  },
  "history": {
   "topics": [
-   "feelings",
    "counting",
    "colors",
    "adding",
@@ -73,10 +72,10 @@
    "animal sounds",
    "feelings",
    "counting",
-   "colors"
+   "colors",
+   "adding"
   ],
   "places": [
-   "forest",
    "meadow",
    "farm",
    "ocean",
@@ -87,7 +86,8 @@
    "forest",
    "farm",
    "space",
-   "candy"
+   "candy",
+   "meadow"
   ],
   "titles": [
    "Tobi Bear Sunny Meadow Picnic Patterns",
@@ -113,7 +113,8 @@
    "Tobi Bear Forest Letters I and E",
    "Tobi Bear Farm More Or Less",
    "Tobi Bear Space Picnic Odd One Out",
-   "Tobi Bear Candy Land Adventure and Friends"
+   "Tobi Bear Candy Land Adventure and Friends",
+   "Tobi Bear Sunny Meadow Kite Picnic Addition"
   ]
  }
 }
