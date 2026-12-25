@@ -1,6 +1,6 @@
 {
  "offset": 22213037,
- "episode": 10,
+ "episode": 11,
  "short_n": 21,
  "queue": [],
  "slots": {
@@ -38,10 +38,6 @@
  },
  "history": {
   "topics": [
-   "more or less",
-   "shapes",
-   "letters",
-   "odd one out",
    "animal sounds",
    "feelings",
    "counting",
@@ -77,10 +73,13 @@
    "subtracting",
    "shapes",
    "letters",
-   "more or less"
+   "more or less",
+   "odd one out",
+   "animal sounds",
+   "feelings",
+   "counting"
   ],
   "places": [
-   "space",
    "candy",
    "beach",
    "winter",
@@ -91,7 +90,8 @@
    "meadow",
    "beach",
    "winter",
-   "forest"
+   "forest",
+   "ocean"
   ],
   "titles": [
    "Tobi Bear Sunny Meadow Picnic Patterns",
@@ -121,7 +121,8 @@
    "Tobi Bear Sunny Meadow Kite Picnic Addition",
    "Tobi Bear Beach Treasure Hunt Shapes And Math",
    "Tobi Bear Snowy Day Letter L Lion",
-   "Tobi Bear Forest Picnic More Or Less"
+   "Tobi Bear Forest Picnic More Or Less",
+   "Tobi Bear Under The Sea Mystery"
   ]
  }
 }
