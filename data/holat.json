@@ -4,14 +4,6 @@
  "short_n": 22,
  "queue": [],
  "slots": {
-  "2026-12-22": [
-   "07-short",
-   "09-long",
-   "11-short",
-   "15-short",
-   "17-long",
-   "19-short"
-  ],
   "2026-12-23": [
    "07-short",
    "09-long",
@@ -35,7 +27,8 @@
    "15-short",
    "17-long",
    "19-short"
-  ]
+  ],
+  "2026-12-26": []
  },
  "history": {
   "topics": [
