@@ -1,6 +1,6 @@
 {
  "offset": 22213037,
- "episode": 9,
+ "episode": 10,
  "short_n": 19,
  "queue": [],
  "slots": {
@@ -35,10 +35,6 @@
  },
  "history": {
   "topics": [
-   "counting",
-   "colors",
-   "adding",
-   "big and small",
    "patterns",
    "subtracting",
    "more or less",
@@ -74,10 +70,13 @@
    "feelings",
    "counting",
    "colors",
-   "adding"
+   "adding",
+   "big and small",
+   "patterns",
+   "subtracting",
+   "shapes"
   ],
   "places": [
-   "meadow",
    "farm",
    "ocean",
    "space",
@@ -88,7 +87,8 @@
    "farm",
    "space",
    "candy",
-   "meadow"
+   "meadow",
+   "beach"
   ],
   "titles": [
    "Tobi Bear Sunny Meadow Picnic Patterns",
@@ -115,7 +115,8 @@
    "Tobi Bear Farm More Or Less",
    "Tobi Bear Space Picnic Odd One Out",
    "Tobi Bear Candy Land Adventure and Friends",
-   "Tobi Bear Sunny Meadow Kite Picnic Addition"
+   "Tobi Bear Sunny Meadow Kite Picnic Addition",
+   "Tobi Bear Beach Treasure Hunt Shapes And Math"
   ]
  }
 }
