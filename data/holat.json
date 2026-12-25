@@ -1,7 +1,7 @@
 {
  "offset": 22213037,
  "episode": 10,
- "short_n": 20,
+ "short_n": 21,
  "queue": [],
  "slots": {
   "2026-12-22": [
@@ -37,7 +37,6 @@
  },
  "history": {
   "topics": [
-   "subtracting",
    "more or less",
    "shapes",
    "letters",
@@ -76,10 +75,10 @@
    "patterns",
    "subtracting",
    "shapes",
-   "letters"
+   "letters",
+   "more or less"
   ],
   "places": [
-   "ocean",
    "space",
    "candy",
    "beach",
@@ -90,7 +89,8 @@
    "candy",
    "meadow",
    "beach",
-   "winter"
+   "winter",
+   "forest"
   ],
   "titles": [
    "Tobi Bear Sunny Meadow Picnic Patterns",
@@ -119,7 +119,8 @@
    "Tobi Bear Candy Land Adventure and Friends",
    "Tobi Bear Sunny Meadow Kite Picnic Addition",
    "Tobi Bear Beach Treasure Hunt Shapes And Math",
-   "Tobi Bear Snowy Day Letter L Lion"
+   "Tobi Bear Snowy Day Letter L Lion",
+   "Tobi Bear Forest Picnic More Or Less"
   ]
  }
 }
