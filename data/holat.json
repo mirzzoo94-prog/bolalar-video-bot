@@ -1,6 +1,6 @@
 {
  "offset": 22213037,
- "episode": 12,
+ "episode": 13,
  "short_n": 25,
  "queue": [],
  "slots": {
@@ -38,10 +38,6 @@
  },
  "history": {
   "topics": [
-   "more or less",
-   "shapes",
-   "letters",
-   "odd one out",
    "animal sounds",
    "feelings",
    "counting",
@@ -77,10 +73,13 @@
    "subtracting",
    "shapes",
    "letters",
-   "more or less"
+   "more or less",
+   "odd one out",
+   "animal sounds",
+   "feelings",
+   "counting"
   ],
   "places": [
-   "space",
    "candy",
    "meadow",
    "beach",
@@ -91,10 +90,10 @@
    "farm",
    "candy",
    "winter",
-   "meadow"
+   "meadow",
+   "forest"
   ],
   "titles": [
-   "Tobi Bear Space Birthday Orange",
    "Tobi Bear Sweet Candy Land Fun",
    "Tobi Bear Sunny Meadow Big And Small",
    "Tobi Bear Winter Wonderland Snow Games",
@@ -123,7 +122,8 @@
    "Tobi Bear Farm Picnic Surprise Addition",
    "Tobi Bear Candy Land Mystery Fun and Math",
    "Tobi Bear Winter Wonderland Letters A and L",
-   "Tobi Bear Sunny Meadow Frog Picnic More Or Less"
+   "Tobi Bear Sunny Meadow Frog Picnic More Or Less",
+   "Tobi Bear Forest Birthday Party Fun and Games"
   ]
  }
 }
