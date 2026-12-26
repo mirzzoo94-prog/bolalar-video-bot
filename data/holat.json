@@ -1,7 +1,7 @@
 {
  "offset": 22213037,
  "episode": 12,
- "short_n": 24,
+ "short_n": 25,
  "queue": [],
  "slots": {
   "2026-12-23": [
@@ -37,7 +37,6 @@
  },
  "history": {
   "topics": [
-   "subtracting",
    "more or less",
    "shapes",
    "letters",
@@ -76,10 +75,10 @@
    "patterns",
    "subtracting",
    "shapes",
-   "letters"
+   "letters",
+   "more or less"
   ],
   "places": [
-   "farm",
    "space",
    "candy",
    "meadow",
@@ -90,10 +89,10 @@
    "space",
    "farm",
    "candy",
-   "winter"
+   "winter",
+   "meadow"
   ],
   "titles": [
-   "Tobi Bear Underwater Treasure Hunt",
    "Tobi Bear Space Birthday Orange",
    "Tobi Bear Sweet Candy Land Fun",
    "Tobi Bear Sunny Meadow Big And Small",
@@ -122,7 +121,8 @@
    "Tobi Bear Outer Space Birthday Colors",
    "Tobi Bear Farm Picnic Surprise Addition",
    "Tobi Bear Candy Land Mystery Fun and Math",
-   "Tobi Bear Winter Wonderland Letters A and L"
+   "Tobi Bear Winter Wonderland Letters A and L",
+   "Tobi Bear Sunny Meadow Frog Picnic More Or Less"
   ]
  }
 }
