@@ -1,7 +1,7 @@
 {
  "offset": 22213037,
  "episode": 11,
- "short_n": 22,
+ "short_n": 23,
  "queue": [],
  "slots": {
   "2026-12-23": [
@@ -34,7 +34,6 @@
  },
  "history": {
   "topics": [
-   "feelings",
    "counting",
    "colors",
    "adding",
@@ -73,10 +72,10 @@
    "animal sounds",
    "feelings",
    "counting",
-   "colors"
+   "colors",
+   "adding"
   ],
   "places": [
-   "beach",
    "winter",
    "forest",
    "farm",
@@ -87,10 +86,10 @@
    "winter",
    "forest",
    "ocean",
-   "space"
+   "space",
+   "farm"
   ],
   "titles": [
-   "Tobi Bear Sunny Meadow Picnic Patterns",
    "Learn Subtracting, More Or Less, Shapes, Big And Small with Tobi",
    "Tobi Bear Farm Adventure Letters S and F",
    "Tobi Bear Underwater Treasure Hunt",
@@ -119,7 +118,8 @@
    "Tobi Bear Snowy Day Letter L Lion",
    "Tobi Bear Forest Picnic More Or Less",
    "Tobi Bear Under The Sea Mystery",
-   "Tobi Bear Outer Space Birthday Colors"
+   "Tobi Bear Outer Space Birthday Colors",
+   "Tobi Bear Farm Picnic Surprise Addition"
   ]
  }
 }
