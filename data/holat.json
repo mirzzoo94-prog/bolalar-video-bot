@@ -1,6 +1,6 @@
 {
  "offset": 22213037,
- "episode": 11,
+ "episode": 12,
  "short_n": 23,
  "queue": [],
  "slots": {
@@ -35,10 +35,6 @@
  },
  "history": {
   "topics": [
-   "counting",
-   "colors",
-   "adding",
-   "big and small",
    "patterns",
    "subtracting",
    "more or less",
@@ -74,10 +70,13 @@
    "feelings",
    "counting",
    "colors",
-   "adding"
+   "adding",
+   "big and small",
+   "patterns",
+   "subtracting",
+   "shapes"
   ],
   "places": [
-   "winter",
    "forest",
    "farm",
    "space",
@@ -88,10 +87,10 @@
    "forest",
    "ocean",
    "space",
-   "farm"
+   "farm",
+   "candy"
   ],
   "titles": [
-   "Learn Subtracting, More Or Less, Shapes, Big And Small with Tobi",
    "Tobi Bear Farm Adventure Letters S and F",
    "Tobi Bear Underwater Treasure Hunt",
    "Tobi Bear Space Birthday Orange",
@@ -120,7 +119,8 @@
    "Tobi Bear Forest Picnic More Or Less",
    "Tobi Bear Under The Sea Mystery",
    "Tobi Bear Outer Space Birthday Colors",
-   "Tobi Bear Farm Picnic Surprise Addition"
+   "Tobi Bear Farm Picnic Surprise Addition",
+   "Tobi Bear Candy Land Mystery Fun and Math"
   ]
  }
 }
