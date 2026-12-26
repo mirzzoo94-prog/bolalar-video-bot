@@ -2,7 +2,14 @@
  "offset": 22213037,
  "episode": 11,
  "short_n": 22,
- "queue": [],
+ "queue": [
+  [
+   "kb72f11a43312d48e",
+   "short",
+   null,
+   "hammaga"
+  ]
+ ],
  "slots": {
   "2026-12-23": [
    "07-short",
@@ -28,7 +35,9 @@
    "17-long",
    "19-short"
   ],
-  "2026-12-26": []
+  "2026-12-26": [
+   "07-short"
+  ]
  },
  "history": {
   "topics": [
