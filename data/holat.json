@@ -1,7 +1,7 @@
 {
  "offset": 22213037,
  "episode": 14,
- "short_n": 27,
+ "short_n": 28,
  "queue": [],
  "slots": {
   "2026-12-24": [
@@ -36,7 +36,6 @@
  },
  "history": {
   "topics": [
-   "patterns",
    "subtracting",
    "more or less",
    "shapes",
@@ -75,10 +74,10 @@
    "big and small",
    "patterns",
    "subtracting",
-   "shapes"
+   "shapes",
+   "letters"
   ],
   "places": [
-   "winter",
    "forest",
    "ocean",
    "space",
@@ -89,10 +88,10 @@
    "forest",
    "ocean",
    "beach",
-   "farm"
+   "farm",
+   "winter"
   ],
   "titles": [
-   "Tobi Bear Farm Visit Letters B and C",
    "Tobi Bear Under The Sea Odd One Out",
    "Tobi Bear Space Rocket Animal Friends and Colors",
    "Tobi Bear Candy Land Magic Addition",
@@ -121,7 +120,8 @@
    "Tobi Bear Forest Birthday Party Fun and Games",
    "Tobi Bear Under The Sea Yellow And Pink",
    "Tobi Bear Beach Picnic Fun And Addition",
-   "Tobi Bear Farm Helpers Big And Small"
+   "Tobi Bear Farm Helpers Big And Small",
+   "Tobi Bear Winter Land Letters F and B"
   ]
  }
 }
