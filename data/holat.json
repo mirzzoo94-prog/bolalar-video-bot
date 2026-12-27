@@ -1,6 +1,6 @@
 {
  "offset": 22213037,
- "episode": 14,
+ "episode": 15,
  "short_n": 29,
  "queue": [],
  "slots": {
@@ -38,10 +38,6 @@
  },
  "history": {
   "topics": [
-   "more or less",
-   "shapes",
-   "letters",
-   "more or less",
    "odd one out",
    "animal sounds",
    "feelings",
@@ -77,10 +73,13 @@
    "subtracting",
    "shapes",
    "letters",
-   "more or less"
+   "more or less",
+   "odd one out",
+   "animal sounds",
+   "feelings",
+   "counting"
   ],
   "places": [
-   "ocean",
    "space",
    "farm",
    "candy",
@@ -91,10 +90,10 @@
    "beach",
    "farm",
    "winter",
-   "space"
+   "space",
+   "meadow"
   ],
   "titles": [
-   "Tobi Bear Space Rocket Animal Friends and Colors",
    "Tobi Bear Candy Land Magic Addition",
    "Tobi Bear Forest Frog Big and Small",
    "Tobi Bear Meadow Art Show and Math",
@@ -123,7 +122,8 @@
    "Tobi Bear Beach Picnic Fun And Addition",
    "Tobi Bear Farm Helpers Big And Small",
    "Tobi Bear Winter Land Letters F and B",
-   "Tobi Bear Outer Space Balloon Fun"
+   "Tobi Bear Outer Space Balloon Fun",
+   "Tobi Bear Meadow Playday Sounds And Counting"
   ]
  }
 }
