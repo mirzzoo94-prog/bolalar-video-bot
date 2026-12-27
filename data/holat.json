@@ -1,7 +1,7 @@
 {
  "offset": 22213037,
  "episode": 13,
- "short_n": 26,
+ "short_n": 27,
  "queue": [],
  "slots": {
   "2026-12-24": [
@@ -34,7 +34,6 @@
  },
  "history": {
   "topics": [
-   "feelings",
    "counting",
    "colors",
    "adding",
@@ -73,10 +72,10 @@
    "animal sounds",
    "feelings",
    "counting",
-   "colors"
+   "colors",
+   "adding"
   ],
   "places": [
-   "meadow",
    "beach",
    "winter",
    "forest",
@@ -87,10 +86,10 @@
    "winter",
    "meadow",
    "forest",
-   "ocean"
+   "ocean",
+   "beach"
   ],
   "titles": [
-   "Tobi Bear Sunny Meadow Big And Small",
    "Tobi Bear Winter Wonderland Snow Games",
    "Tobi Bear Farm Visit Letters B and C",
    "Tobi Bear Under The Sea Odd One Out",
@@ -119,7 +118,8 @@
    "Tobi Bear Winter Wonderland Letters A and L",
    "Tobi Bear Sunny Meadow Frog Picnic More Or Less",
    "Tobi Bear Forest Birthday Party Fun and Games",
-   "Tobi Bear Under The Sea Yellow And Pink"
+   "Tobi Bear Under The Sea Yellow And Pink",
+   "Tobi Bear Beach Picnic Fun And Addition"
   ]
  }
 }
