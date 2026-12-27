@@ -1,7 +1,7 @@
 {
  "offset": 22213037,
  "episode": 15,
- "short_n": 29,
+ "short_n": 30,
  "queue": [],
  "slots": {
   "2026-12-24": [
@@ -39,7 +39,6 @@
  },
  "history": {
   "topics": [
-   "odd one out",
    "animal sounds",
    "feelings",
    "counting",
@@ -78,10 +77,10 @@
    "odd one out",
    "animal sounds",
    "feelings",
-   "counting"
+   "counting",
+   "colors"
   ],
   "places": [
-   "space",
    "farm",
    "candy",
    "winter",
@@ -92,10 +91,10 @@
    "farm",
    "winter",
    "space",
-   "meadow"
+   "meadow",
+   "candy"
   ],
   "titles": [
-   "Tobi Bear Candy Land Magic Addition",
    "Tobi Bear Forest Frog Big and Small",
    "Tobi Bear Meadow Art Show and Math",
    "Tobi Bear Farm Letters K and T",
@@ -124,7 +123,8 @@
    "Tobi Bear Farm Helpers Big And Small",
    "Tobi Bear Winter Land Letters F and B",
    "Tobi Bear Outer Space Balloon Fun",
-   "Tobi Bear Meadow Playday Sounds And Counting"
+   "Tobi Bear Meadow Playday Sounds And Counting",
+   "Tobi Bear Candy Land Orange Color Fun"
   ]
  }
 }
