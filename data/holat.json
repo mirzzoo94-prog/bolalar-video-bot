@@ -1,6 +1,6 @@
 {
  "offset": 22213037,
- "episode": 16,
+ "episode": 17,
  "short_n": 33,
  "queue": [],
  "slots": {
@@ -38,10 +38,6 @@
  },
  "history": {
   "topics": [
-   "subtracting",
-   "shapes",
-   "letters",
-   "more or less",
    "odd one out",
    "animal sounds",
    "feelings",
@@ -77,10 +73,13 @@
    "subtracting",
    "shapes",
    "letters",
-   "more or less"
+   "more or less",
+   "odd one out",
+   "animal sounds",
+   "feelings",
+   "counting"
   ],
   "places": [
-   "forest",
    "ocean",
    "beach",
    "farm",
@@ -91,10 +90,10 @@
    "ocean",
    "beach",
    "winter",
-   "space"
+   "space",
+   "meadow"
   ],
   "titles": [
-   "Tobi Bear Space Sleepover and Animal Sounds",
    "Tobi Bear Candy Land Party Addition",
    "Tobi Bear Beach Day Big And Small",
    "Tobi Bear Snowy Winter Land Fun",
@@ -123,7 +122,8 @@
    "Tobi Bear Under The Sea Tea Party Addition",
    "Tobi Bear Beach Sandbox Castle Fun and Learning",
    "Tobi Bear Snowy Land Letters U and O",
-   "Tobi Bear Space Sleepover Stars And Moons"
+   "Tobi Bear Space Sleepover Stars And Moons",
+   "Tobi Bear Sunny Meadow Games And Sounds"
   ]
  }
 }
