@@ -1,7 +1,7 @@
 {
  "offset": 22213037,
  "episode": 17,
- "short_n": 33,
+ "short_n": 34,
  "queue": [],
  "slots": {
   "2026-12-25": [
@@ -39,7 +39,6 @@
  },
  "history": {
   "topics": [
-   "odd one out",
    "animal sounds",
    "feelings",
    "counting",
@@ -78,10 +77,10 @@
    "odd one out",
    "animal sounds",
    "feelings",
-   "counting"
+   "counting",
+   "colors"
   ],
   "places": [
-   "ocean",
    "beach",
    "farm",
    "winter",
@@ -92,10 +91,10 @@
    "beach",
    "winter",
    "space",
-   "meadow"
+   "meadow",
+   "forest"
   ],
   "titles": [
-   "Tobi Bear Candy Land Party Addition",
    "Tobi Bear Beach Day Big And Small",
    "Tobi Bear Snowy Winter Land Fun",
    "Tobi Bear Forest Letters I and E",
@@ -124,7 +123,8 @@
    "Tobi Bear Beach Sandbox Castle Fun and Learning",
    "Tobi Bear Snowy Land Letters U and O",
    "Tobi Bear Space Sleepover Stars And Moons",
-   "Tobi Bear Sunny Meadow Games And Sounds"
+   "Tobi Bear Sunny Meadow Games And Sounds",
+   "Tobi Bear Forest Yellow Color Fun"
   ]
  }
 }
