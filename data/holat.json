@@ -1,6 +1,6 @@
 {
  "offset": 22213037,
- "episode": 15,
+ "episode": 16,
  "short_n": 31,
  "queue": [],
  "slots": {
@@ -35,10 +35,6 @@
  },
  "history": {
   "topics": [
-   "feelings",
-   "counting",
-   "colors",
-   "adding",
    "big and small",
    "patterns",
    "subtracting",
@@ -74,10 +70,13 @@
    "feelings",
    "counting",
    "colors",
-   "adding"
+   "adding",
+   "big and small",
+   "patterns",
+   "subtracting",
+   "shapes"
   ],
   "places": [
-   "candy",
    "winter",
    "meadow",
    "forest",
@@ -88,10 +87,10 @@
    "space",
    "meadow",
    "candy",
-   "ocean"
+   "ocean",
+   "beach"
   ],
   "titles": [
-   "Tobi Bear Meadow Art Show and Math",
    "Tobi Bear Farm Letters K and T",
    "Tobi Bear Sea Sleepover Odd One Out",
    "Tobi Bear Space Sleepover and Animal Sounds",
@@ -120,7 +119,8 @@
    "Tobi Bear Outer Space Balloon Fun",
    "Tobi Bear Meadow Playday Sounds And Counting",
    "Tobi Bear Candy Land Orange Color Fun",
-   "Tobi Bear Under The Sea Tea Party Addition"
+   "Tobi Bear Under The Sea Tea Party Addition",
+   "Tobi Bear Beach Sandbox Castle Fun and Learning"
   ]
  }
 }
