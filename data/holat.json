@@ -1,6 +1,6 @@
 {
  "offset": 22213037,
- "episode": 18,
+ "episode": 19,
  "short_n": 37,
  "queue": [],
  "slots": {
@@ -38,10 +38,6 @@
  },
  "history": {
   "topics": [
-   "subtracting",
-   "shapes",
-   "letters",
-   "more or less",
    "odd one out",
    "animal sounds",
    "feelings",
@@ -77,10 +73,13 @@
    "subtracting",
    "shapes",
    "letters",
-   "more or less"
+   "more or less",
+   "odd one out",
+   "animal sounds",
+   "feelings",
+   "counting"
   ],
   "places": [
-   "meadow",
    "candy",
    "ocean",
    "beach",
@@ -91,10 +90,10 @@
    "farm",
    "ocean",
    "beach",
-   "winter"
+   "winter",
+   "candy"
   ],
   "titles": [
-   "Tobi Bear Space Picnic Odd One Out",
    "Tobi Bear Candy Land Adventure and Friends",
    "Tobi Bear Sunny Meadow Kite Picnic Addition",
    "Tobi Bear Beach Treasure Hunt Shapes And Math",
@@ -123,7 +122,8 @@
    "Tobi Bear Farm Hide And Seek Addition",
    "Tobi Bear Under The Sea Treasure Hunt",
    "Tobi Bear Beach Letter Fun I and R",
-   "Tobi Bear Snowy Land Houses and Moons More or Less"
+   "Tobi Bear Snowy Land Houses and Moons More or Less",
+   "Tobi Bear Sweet Candy Land Fun And Learning"
   ]
  }
 }
