@@ -1,7 +1,7 @@
 {
  "offset": 22213037,
  "episode": 18,
- "short_n": 36,
+ "short_n": 37,
  "queue": [],
  "slots": {
   "2026-12-26": [
@@ -37,7 +37,6 @@
  },
  "history": {
   "topics": [
-   "patterns",
    "subtracting",
    "shapes",
    "letters",
@@ -76,10 +75,10 @@
    "patterns",
    "subtracting",
    "shapes",
-   "letters"
+   "letters",
+   "more or less"
   ],
   "places": [
-   "space",
    "meadow",
    "candy",
    "ocean",
@@ -90,10 +89,10 @@
    "forest",
    "farm",
    "ocean",
-   "beach"
+   "beach",
+   "winter"
   ],
   "titles": [
-   "Tobi Bear Farm More Or Less",
    "Tobi Bear Space Picnic Odd One Out",
    "Tobi Bear Candy Land Adventure and Friends",
    "Tobi Bear Sunny Meadow Kite Picnic Addition",
@@ -122,7 +121,8 @@
    "Tobi Bear Forest Yellow Color Fun",
    "Tobi Bear Farm Hide And Seek Addition",
    "Tobi Bear Under The Sea Treasure Hunt",
-   "Tobi Bear Beach Letter Fun I and R"
+   "Tobi Bear Beach Letter Fun I and R",
+   "Tobi Bear Snowy Land Houses and Moons More or Less"
   ]
  }
 }
