@@ -1,7 +1,7 @@
 {
  "offset": 22213037,
  "episode": 18,
- "short_n": 35,
+ "short_n": 36,
  "queue": [],
  "slots": {
   "2026-12-26": [
@@ -36,7 +36,6 @@
  },
  "history": {
   "topics": [
-   "big and small",
    "patterns",
    "subtracting",
    "shapes",
@@ -75,10 +74,10 @@
    "big and small",
    "patterns",
    "subtracting",
-   "shapes"
+   "shapes",
+   "letters"
   ],
   "places": [
-   "winter",
    "space",
    "meadow",
    "candy",
@@ -89,10 +88,10 @@
    "meadow",
    "forest",
    "farm",
-   "ocean"
+   "ocean",
+   "beach"
   ],
   "titles": [
-   "Tobi Bear Forest Letters I and E",
    "Tobi Bear Farm More Or Less",
    "Tobi Bear Space Picnic Odd One Out",
    "Tobi Bear Candy Land Adventure and Friends",
@@ -121,7 +120,8 @@
    "Tobi Bear Sunny Meadow Games And Sounds",
    "Tobi Bear Forest Yellow Color Fun",
    "Tobi Bear Farm Hide And Seek Addition",
-   "Tobi Bear Under The Sea Treasure Hunt"
+   "Tobi Bear Under The Sea Treasure Hunt",
+   "Tobi Bear Beach Letter Fun I and R"
   ]
  }
 }
