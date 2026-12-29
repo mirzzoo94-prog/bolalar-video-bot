@@ -1,7 +1,7 @@
 {
  "offset": 22213037,
  "episode": 17,
- "short_n": 34,
+ "short_n": 35,
  "queue": [],
  "slots": {
   "2026-12-26": [
@@ -34,7 +34,6 @@
  },
  "history": {
   "topics": [
-   "animal sounds",
    "feelings",
    "counting",
    "colors",
@@ -73,10 +72,10 @@
    "animal sounds",
    "feelings",
    "counting",
-   "colors"
+   "colors",
+   "adding"
   ],
   "places": [
-   "beach",
    "farm",
    "winter",
    "space",
@@ -87,10 +86,10 @@
    "winter",
    "space",
    "meadow",
-   "forest"
+   "forest",
+   "farm"
   ],
   "titles": [
-   "Tobi Bear Beach Day Big And Small",
    "Tobi Bear Snowy Winter Land Fun",
    "Tobi Bear Forest Letters I and E",
    "Tobi Bear Farm More Or Less",
@@ -119,7 +118,8 @@
    "Tobi Bear Snowy Land Letters U and O",
    "Tobi Bear Space Sleepover Stars And Moons",
    "Tobi Bear Sunny Meadow Games And Sounds",
-   "Tobi Bear Forest Yellow Color Fun"
+   "Tobi Bear Forest Yellow Color Fun",
+   "Tobi Bear Farm Hide And Seek Addition"
   ]
  }
 }
