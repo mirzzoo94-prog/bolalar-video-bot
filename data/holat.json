@@ -1,7 +1,7 @@
 {
  "offset": 22213037,
  "episode": 20,
- "short_n": 40,
+ "short_n": 41,
  "queue": [],
  "slots": {
   "2026-12-27": [
@@ -37,7 +37,6 @@
  },
  "history": {
   "topics": [
-   "patterns",
    "subtracting",
    "shapes",
    "letters",
@@ -76,10 +75,10 @@
    "patterns",
    "subtracting",
    "shapes",
-   "letters"
+   "letters",
+   "more or less"
   ],
   "places": [
-   "space",
    "meadow",
    "forest",
    "farm",
@@ -90,10 +89,10 @@
    "meadow",
    "space",
    "ocean",
-   "beach"
+   "beach",
+   "farm"
   ],
   "titles": [
-   "Tobi Bear Forest Picnic More Or Less",
    "Tobi Bear Under The Sea Mystery",
    "Tobi Bear Outer Space Birthday Colors",
    "Tobi Bear Farm Picnic Surprise Addition",
@@ -122,7 +121,8 @@
    "Tobi Bear Sunny Meadow Color Hunt",
    "Tobi Bear Outer Space Rocket Race Addition",
    "Tobi Bear Under The Sea Shapes And Patterns",
-   "Tobi Bear Beach Art Letters A and H"
+   "Tobi Bear Beach Art Letters A and H",
+   "Tobi Bear Farm Picnic More or Less"
   ]
  }
 }
