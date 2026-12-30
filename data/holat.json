@@ -1,6 +1,6 @@
 {
  "offset": 22213037,
- "episode": 20,
+ "episode": 21,
  "short_n": 41,
  "queue": [],
  "slots": {
@@ -38,10 +38,6 @@
  },
  "history": {
   "topics": [
-   "subtracting",
-   "shapes",
-   "letters",
-   "more or less",
    "odd one out",
    "animal sounds",
    "feelings",
@@ -77,10 +73,13 @@
    "subtracting",
    "shapes",
    "letters",
-   "more or less"
+   "more or less",
+   "odd one out",
+   "animal sounds",
+   "feelings",
+   "counting"
   ],
   "places": [
-   "meadow",
    "forest",
    "farm",
    "ocean",
@@ -91,10 +90,10 @@
    "space",
    "ocean",
    "beach",
-   "farm"
+   "farm",
+   "winter"
   ],
   "titles": [
-   "Tobi Bear Under The Sea Mystery",
    "Tobi Bear Outer Space Birthday Colors",
    "Tobi Bear Farm Picnic Surprise Addition",
    "Tobi Bear Candy Land Mystery Fun and Math",
@@ -123,7 +122,8 @@
    "Tobi Bear Outer Space Rocket Race Addition",
    "Tobi Bear Under The Sea Shapes And Patterns",
    "Tobi Bear Beach Art Letters A and H",
-   "Tobi Bear Farm Picnic More or Less"
+   "Tobi Bear Farm Picnic More or Less",
+   "Tobi Bear Winter Land Snow Party Fun And Learning"
   ]
  }
 }
