@@ -1,7 +1,7 @@
 {
  "offset": 22213037,
  "episode": 19,
- "short_n": 38,
+ "short_n": 39,
  "queue": [],
  "slots": {
   "2026-12-27": [
@@ -34,7 +34,6 @@
  },
  "history": {
   "topics": [
-   "animal sounds",
    "feelings",
    "counting",
    "colors",
@@ -73,10 +72,10 @@
    "animal sounds",
    "feelings",
    "counting",
-   "colors"
+   "colors",
+   "adding"
   ],
   "places": [
-   "ocean",
    "beach",
    "winter",
    "space",
@@ -87,10 +86,10 @@
    "beach",
    "winter",
    "candy",
-   "meadow"
+   "meadow",
+   "space"
   ],
   "titles": [
-   "Tobi Bear Sunny Meadow Kite Picnic Addition",
    "Tobi Bear Beach Treasure Hunt Shapes And Math",
    "Tobi Bear Snowy Day Letter L Lion",
    "Tobi Bear Forest Picnic More Or Less",
@@ -119,7 +118,8 @@
    "Tobi Bear Beach Letter Fun I and R",
    "Tobi Bear Snowy Land Houses and Moons More or Less",
    "Tobi Bear Sweet Candy Land Fun And Learning",
-   "Tobi Bear Sunny Meadow Color Hunt"
+   "Tobi Bear Sunny Meadow Color Hunt",
+   "Tobi Bear Outer Space Rocket Race Addition"
   ]
  }
 }
