@@ -1,7 +1,7 @@
 {
  "offset": 22213037,
  "episode": 21,
- "short_n": 41,
+ "short_n": 42,
  "queue": [],
  "slots": {
   "2026-12-27": [
@@ -39,7 +39,6 @@
  },
  "history": {
   "topics": [
-   "odd one out",
    "animal sounds",
    "feelings",
    "counting",
@@ -78,10 +77,10 @@
    "odd one out",
    "animal sounds",
    "feelings",
-   "counting"
+   "counting",
+   "colors"
   ],
   "places": [
-   "forest",
    "farm",
    "ocean",
    "beach",
@@ -92,10 +91,10 @@
    "ocean",
    "beach",
    "farm",
-   "winter"
+   "winter",
+   "forest"
   ],
   "titles": [
-   "Tobi Bear Outer Space Birthday Colors",
    "Tobi Bear Farm Picnic Surprise Addition",
    "Tobi Bear Candy Land Mystery Fun and Math",
    "Tobi Bear Winter Wonderland Letters A and L",
@@ -124,7 +123,8 @@
    "Tobi Bear Under The Sea Shapes And Patterns",
    "Tobi Bear Beach Art Letters A and H",
    "Tobi Bear Farm Picnic More or Less",
-   "Tobi Bear Winter Land Snow Party Fun And Learning"
+   "Tobi Bear Winter Land Snow Party Fun And Learning",
+   "Tobi Bear Forest Purple Color Paint Fun"
   ]
  }
 }
