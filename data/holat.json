@@ -1,6 +1,6 @@
 {
  "offset": 22213037,
- "episode": 19,
+ "episode": 20,
  "short_n": 39,
  "queue": [],
  "slots": {
@@ -35,10 +35,6 @@
  },
  "history": {
   "topics": [
-   "feelings",
-   "counting",
-   "colors",
-   "adding",
    "big and small",
    "patterns",
    "subtracting",
@@ -74,10 +70,13 @@
    "feelings",
    "counting",
    "colors",
-   "adding"
+   "adding",
+   "big and small",
+   "patterns",
+   "subtracting",
+   "shapes"
   ],
   "places": [
-   "beach",
    "winter",
    "space",
    "meadow",
@@ -88,10 +87,10 @@
    "winter",
    "candy",
    "meadow",
-   "space"
+   "space",
+   "ocean"
   ],
   "titles": [
-   "Tobi Bear Beach Treasure Hunt Shapes And Math",
    "Tobi Bear Snowy Day Letter L Lion",
    "Tobi Bear Forest Picnic More Or Less",
    "Tobi Bear Under The Sea Mystery",
@@ -120,7 +119,8 @@
    "Tobi Bear Snowy Land Houses and Moons More or Less",
    "Tobi Bear Sweet Candy Land Fun And Learning",
    "Tobi Bear Sunny Meadow Color Hunt",
-   "Tobi Bear Outer Space Rocket Race Addition"
+   "Tobi Bear Outer Space Rocket Race Addition",
+   "Tobi Bear Under The Sea Shapes And Patterns"
   ]
  }
 }
