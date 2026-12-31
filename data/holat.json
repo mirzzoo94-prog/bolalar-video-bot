@@ -1,6 +1,6 @@
 {
  "offset": 22213037,
- "episode": 22,
+ "episode": 23,
  "short_n": 45,
  "queue": [],
  "slots": {
@@ -38,10 +38,6 @@
  },
  "history": {
   "topics": [
-   "subtracting",
-   "shapes",
-   "letters",
-   "more or less",
    "odd one out",
    "animal sounds",
    "feelings",
@@ -77,10 +73,13 @@
    "subtracting",
    "shapes",
    "letters",
-   "more or less"
+   "more or less",
+   "odd one out",
+   "animal sounds",
+   "feelings",
+   "counting"
   ],
   "places": [
-   "candy",
    "meadow",
    "space",
    "ocean",
@@ -91,10 +90,10 @@
    "candy",
    "space",
    "meadow",
-   "ocean"
+   "ocean",
+   "farm"
   ],
   "titles": [
-   "Tobi Bear Forest Birthday Party Fun and Games",
    "Tobi Bear Under The Sea Yellow And Pink",
    "Tobi Bear Beach Picnic Fun And Addition",
    "Tobi Bear Farm Helpers Big And Small",
@@ -123,7 +122,8 @@
    "Tobi Bear Candy Land Sweet Treats Addition",
    "Tobi Bear Space Birthday Party Fun and Learning",
    "Tobi Bear Sunny Meadow Magic Letters A and M",
-   "Tobi Bear Under The Sea Magic Bubble Show More Or Less"
+   "Tobi Bear Under The Sea Magic Bubble Show More Or Less",
+   "Tobi Bear Farm Adventure Fun And Sounds"
   ]
  }
 }
