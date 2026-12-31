@@ -1,7 +1,7 @@
 {
  "offset": 22213037,
  "episode": 23,
- "short_n": 45,
+ "short_n": 46,
  "queue": [],
  "slots": {
   "2026-12-28": [
@@ -39,7 +39,6 @@
  },
  "history": {
   "topics": [
-   "odd one out",
    "animal sounds",
    "feelings",
    "counting",
@@ -78,10 +77,10 @@
    "odd one out",
    "animal sounds",
    "feelings",
-   "counting"
+   "counting",
+   "colors"
   ],
   "places": [
-   "meadow",
    "space",
    "ocean",
    "beach",
@@ -92,10 +91,10 @@
    "space",
    "meadow",
    "ocean",
-   "farm"
+   "farm",
+   "winter"
   ],
   "titles": [
-   "Tobi Bear Under The Sea Yellow And Pink",
    "Tobi Bear Beach Picnic Fun And Addition",
    "Tobi Bear Farm Helpers Big And Small",
    "Tobi Bear Winter Land Letters F and B",
@@ -124,7 +123,8 @@
    "Tobi Bear Space Birthday Party Fun and Learning",
    "Tobi Bear Sunny Meadow Magic Letters A and M",
    "Tobi Bear Under The Sea Magic Bubble Show More Or Less",
-   "Tobi Bear Farm Adventure Fun And Sounds"
+   "Tobi Bear Farm Adventure Fun And Sounds",
+   "Tobi Bear Snowy Land Green Color Quiz"
   ]
  }
 }
