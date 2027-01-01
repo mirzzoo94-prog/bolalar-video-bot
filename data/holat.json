@@ -1,6 +1,6 @@
 {
  "offset": 22213037,
- "episode": 24,
+ "episode": 25,
  "short_n": 49,
  "queue": [],
  "slots": {
@@ -38,10 +38,6 @@
  },
  "history": {
   "topics": [
-   "subtracting",
-   "shapes",
-   "letters",
-   "more or less",
    "odd one out",
    "animal sounds",
    "feelings",
@@ -77,10 +73,13 @@
    "subtracting",
    "shapes",
    "letters",
-   "more or less"
+   "more or less",
+   "odd one out",
+   "animal sounds",
+   "feelings",
+   "counting"
   ],
   "places": [
-   "winter",
    "forest",
    "candy",
    "space",
@@ -91,10 +90,10 @@
    "candy",
    "beach",
    "meadow",
-   "ocean"
+   "ocean",
+   "forest"
   ],
   "titles": [
-   "Tobi Bear Meadow Playday Sounds And Counting",
    "Tobi Bear Candy Land Orange Color Fun",
    "Tobi Bear Under The Sea Tea Party Addition",
    "Tobi Bear Beach Sandbox Castle Fun and Learning",
@@ -123,7 +122,8 @@
    "Tobi Bear Candy Land Heart Sweet Addition",
    "Tobi Bear Beach Games Big Small Patterns And Shapes",
    "Tobi Bear Sunny Meadow Letter P and I Fun",
-   "Tobi Bear Under The Sea Fish And Boat Picnic"
+   "Tobi Bear Under The Sea Fish And Boat Picnic",
+   "Tobi Bear Forest Magic Day And Sounds"
   ]
  }
 }
