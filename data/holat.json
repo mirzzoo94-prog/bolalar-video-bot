@@ -1,7 +1,7 @@
 {
  "offset": 22213037,
  "episode": 23,
- "short_n": 46,
+ "short_n": 47,
  "queue": [],
  "slots": {
   "2026-12-29": [
@@ -34,7 +34,6 @@
  },
  "history": {
   "topics": [
-   "animal sounds",
    "feelings",
    "counting",
    "colors",
@@ -73,10 +72,10 @@
    "animal sounds",
    "feelings",
    "counting",
-   "colors"
+   "colors",
+   "adding"
   ],
   "places": [
-   "space",
    "ocean",
    "beach",
    "farm",
@@ -87,10 +86,10 @@
    "meadow",
    "ocean",
    "farm",
-   "winter"
+   "winter",
+   "candy"
   ],
   "titles": [
-   "Tobi Bear Beach Picnic Fun And Addition",
    "Tobi Bear Farm Helpers Big And Small",
    "Tobi Bear Winter Land Letters F and B",
    "Tobi Bear Outer Space Balloon Fun",
@@ -119,7 +118,8 @@
    "Tobi Bear Sunny Meadow Magic Letters A and M",
    "Tobi Bear Under The Sea Magic Bubble Show More Or Less",
    "Tobi Bear Farm Adventure Fun And Sounds",
-   "Tobi Bear Snowy Land Green Color Quiz"
+   "Tobi Bear Snowy Land Green Color Quiz",
+   "Tobi Bear Candy Land Heart Sweet Addition"
   ]
  }
 }
