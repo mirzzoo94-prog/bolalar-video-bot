@@ -1,7 +1,7 @@
 {
  "offset": 22213037,
  "episode": 24,
- "short_n": 48,
+ "short_n": 49,
  "queue": [],
  "slots": {
   "2026-12-29": [
@@ -37,7 +37,6 @@
  },
  "history": {
   "topics": [
-   "patterns",
    "subtracting",
    "shapes",
    "letters",
@@ -76,10 +75,10 @@
    "patterns",
    "subtracting",
    "shapes",
-   "letters"
+   "letters",
+   "more or less"
   ],
   "places": [
-   "farm",
    "winter",
    "forest",
    "candy",
@@ -90,10 +89,10 @@
    "winter",
    "candy",
    "beach",
-   "meadow"
+   "meadow",
+   "ocean"
   ],
   "titles": [
-   "Tobi Bear Outer Space Balloon Fun",
    "Tobi Bear Meadow Playday Sounds And Counting",
    "Tobi Bear Candy Land Orange Color Fun",
    "Tobi Bear Under The Sea Tea Party Addition",
@@ -122,7 +121,8 @@
    "Tobi Bear Snowy Land Green Color Quiz",
    "Tobi Bear Candy Land Heart Sweet Addition",
    "Tobi Bear Beach Games Big Small Patterns And Shapes",
-   "Tobi Bear Sunny Meadow Letter P and I Fun"
+   "Tobi Bear Sunny Meadow Letter P and I Fun",
+   "Tobi Bear Under The Sea Fish And Boat Picnic"
   ]
  }
 }
