@@ -1,6 +1,6 @@
 {
  "offset": 22213037,
- "episode": 23,
+ "episode": 24,
  "short_n": 47,
  "queue": [],
  "slots": {
@@ -35,10 +35,6 @@
  },
  "history": {
   "topics": [
-   "feelings",
-   "counting",
-   "colors",
-   "adding",
    "big and small",
    "patterns",
    "subtracting",
@@ -74,10 +70,13 @@
    "feelings",
    "counting",
    "colors",
-   "adding"
+   "adding",
+   "big and small",
+   "patterns",
+   "subtracting",
+   "shapes"
   ],
   "places": [
-   "ocean",
    "beach",
    "farm",
    "winter",
@@ -88,10 +87,10 @@
    "ocean",
    "farm",
    "winter",
-   "candy"
+   "candy",
+   "beach"
   ],
   "titles": [
-   "Tobi Bear Farm Helpers Big And Small",
    "Tobi Bear Winter Land Letters F and B",
    "Tobi Bear Outer Space Balloon Fun",
    "Tobi Bear Meadow Playday Sounds And Counting",
@@ -120,7 +119,8 @@
    "Tobi Bear Under The Sea Magic Bubble Show More Or Less",
    "Tobi Bear Farm Adventure Fun And Sounds",
    "Tobi Bear Snowy Land Green Color Quiz",
-   "Tobi Bear Candy Land Heart Sweet Addition"
+   "Tobi Bear Candy Land Heart Sweet Addition",
+   "Tobi Bear Beach Games Big Small Patterns And Shapes"
   ]
  }
 }
