@@ -1,6 +1,6 @@
 {
  "offset": 22213037,
- "episode": 25,
+ "episode": 26,
  "short_n": 51,
  "queue": [],
  "slots": {
@@ -35,10 +35,6 @@
  },
  "history": {
   "topics": [
-   "feelings",
-   "counting",
-   "colors",
-   "adding",
    "big and small",
    "patterns",
    "subtracting",
@@ -74,10 +70,13 @@
    "feelings",
    "counting",
    "colors",
-   "adding"
+   "adding",
+   "big and small",
+   "patterns",
+   "subtracting",
+   "shapes"
   ],
   "places": [
-   "space",
    "meadow",
    "ocean",
    "farm",
@@ -88,10 +87,10 @@
    "ocean",
    "forest",
    "space",
-   "farm"
+   "farm",
+   "winter"
   ],
   "titles": [
-   "Tobi Bear Beach Sandbox Castle Fun and Learning",
    "Tobi Bear Snowy Land Letters U and O",
    "Tobi Bear Space Sleepover Stars And Moons",
    "Tobi Bear Sunny Meadow Games And Sounds",
@@ -120,7 +119,8 @@
    "Tobi Bear Under The Sea Fish And Boat Picnic",
    "Tobi Bear Forest Magic Day And Sounds",
    "Tobi Bear Space Picnic Color Fun",
-   "Tobi Bear Farm Helpers Addition Fun"
+   "Tobi Bear Farm Helpers Addition Fun",
+   "Tobi Bear Snowy Land Winter Games"
   ]
  }
 }
