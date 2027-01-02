@@ -1,7 +1,7 @@
 {
  "offset": 22213037,
  "episode": 27,
- "short_n": 53,
+ "short_n": 54,
  "queue": [],
  "slots": {
   "2026-12-30": [
@@ -39,7 +39,6 @@
  },
  "history": {
   "topics": [
-   "odd one out",
    "animal sounds",
    "feelings",
    "counting",
@@ -78,10 +77,10 @@
    "odd one out",
    "animal sounds",
    "feelings",
-   "counting"
+   "counting",
+   "colors"
   ],
   "places": [
-   "winter",
    "candy",
    "beach",
    "meadow",
@@ -92,10 +91,10 @@
    "winter",
    "candy",
    "meadow",
-   "ocean"
+   "ocean",
+   "forest"
   ],
   "titles": [
-   "Tobi Bear Forest Yellow Color Fun",
    "Tobi Bear Farm Hide And Seek Addition",
    "Tobi Bear Under The Sea Treasure Hunt",
    "Tobi Bear Beach Letter Fun I and R",
@@ -124,7 +123,8 @@
    "Tobi Bear Snowy Land Winter Games",
    "Tobi Bear Candy Land Letter P and D Fun",
    "Tobi Bear Sunny Meadow Bug Party More or Less",
-   "Tobi Bear Under The Sea Treasure Hunt"
+   "Tobi Bear Under The Sea Treasure Hunt",
+   "Tobi Bear Forest Orange And Purple Color Fun"
   ]
  }
 }
