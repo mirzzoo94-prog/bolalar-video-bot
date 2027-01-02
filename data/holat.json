@@ -1,7 +1,7 @@
 {
  "offset": 22213037,
  "episode": 26,
- "short_n": 52,
+ "short_n": 53,
  "queue": [],
  "slots": {
   "2026-12-30": [
@@ -37,7 +37,6 @@
  },
  "history": {
   "topics": [
-   "patterns",
    "subtracting",
    "shapes",
    "letters",
@@ -76,10 +75,10 @@
    "patterns",
    "subtracting",
    "shapes",
-   "letters"
+   "letters",
+   "more or less"
   ],
   "places": [
-   "ocean",
    "farm",
    "winter",
    "candy",
@@ -90,10 +89,10 @@
    "space",
    "farm",
    "winter",
-   "candy"
+   "candy",
+   "meadow"
   ],
   "titles": [
-   "Tobi Bear Space Sleepover Stars And Moons",
    "Tobi Bear Sunny Meadow Games And Sounds",
    "Tobi Bear Forest Yellow Color Fun",
    "Tobi Bear Farm Hide And Seek Addition",
@@ -122,7 +121,8 @@
    "Tobi Bear Space Picnic Color Fun",
    "Tobi Bear Farm Helpers Addition Fun",
    "Tobi Bear Snowy Land Winter Games",
-   "Tobi Bear Candy Land Letter P and D Fun"
+   "Tobi Bear Candy Land Letter P and D Fun",
+   "Tobi Bear Sunny Meadow Bug Party More or Less"
   ]
  }
 }
