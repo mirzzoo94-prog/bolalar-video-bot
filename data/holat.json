@@ -1,6 +1,6 @@
 {
  "offset": 22213037,
- "episode": 26,
+ "episode": 27,
  "short_n": 53,
  "queue": [],
  "slots": {
@@ -38,10 +38,6 @@
  },
  "history": {
   "topics": [
-   "subtracting",
-   "shapes",
-   "letters",
-   "more or less",
    "odd one out",
    "animal sounds",
    "feelings",
@@ -77,10 +73,13 @@
    "subtracting",
    "shapes",
    "letters",
-   "more or less"
+   "more or less",
+   "odd one out",
+   "animal sounds",
+   "feelings",
+   "counting"
   ],
   "places": [
-   "farm",
    "winter",
    "candy",
    "beach",
@@ -91,10 +90,10 @@
    "farm",
    "winter",
    "candy",
-   "meadow"
+   "meadow",
+   "ocean"
   ],
   "titles": [
-   "Tobi Bear Sunny Meadow Games And Sounds",
    "Tobi Bear Forest Yellow Color Fun",
    "Tobi Bear Farm Hide And Seek Addition",
    "Tobi Bear Under The Sea Treasure Hunt",
@@ -123,7 +122,8 @@
    "Tobi Bear Farm Helpers Addition Fun",
    "Tobi Bear Snowy Land Winter Games",
    "Tobi Bear Candy Land Letter P and D Fun",
-   "Tobi Bear Sunny Meadow Bug Party More or Less"
+   "Tobi Bear Sunny Meadow Bug Party More or Less",
+   "Tobi Bear Under The Sea Treasure Hunt"
   ]
  }
 }
