@@ -1,7 +1,7 @@
 {
  "offset": 22213037,
  "episode": 26,
- "short_n": 51,
+ "short_n": 52,
  "queue": [],
  "slots": {
   "2026-12-30": [
@@ -36,7 +36,6 @@
  },
  "history": {
   "topics": [
-   "big and small",
    "patterns",
    "subtracting",
    "shapes",
@@ -75,10 +74,10 @@
    "big and small",
    "patterns",
    "subtracting",
-   "shapes"
+   "shapes",
+   "letters"
   ],
   "places": [
-   "meadow",
    "ocean",
    "farm",
    "winter",
@@ -89,10 +88,10 @@
    "forest",
    "space",
    "farm",
-   "winter"
+   "winter",
+   "candy"
   ],
   "titles": [
-   "Tobi Bear Snowy Land Letters U and O",
    "Tobi Bear Space Sleepover Stars And Moons",
    "Tobi Bear Sunny Meadow Games And Sounds",
    "Tobi Bear Forest Yellow Color Fun",
@@ -121,7 +120,8 @@
    "Tobi Bear Forest Magic Day And Sounds",
    "Tobi Bear Space Picnic Color Fun",
    "Tobi Bear Farm Helpers Addition Fun",
-   "Tobi Bear Snowy Land Winter Games"
+   "Tobi Bear Snowy Land Winter Games",
+   "Tobi Bear Candy Land Letter P and D Fun"
   ]
  }
 }
